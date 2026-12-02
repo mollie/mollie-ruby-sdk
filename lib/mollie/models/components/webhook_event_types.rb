@@ -61,6 +61,12 @@ module Mollie
           UNMATCHED_CREDIT_TRANSFER_RETURN_FAILED = new("unmatched-credit-transfer.return.failed")
           REPORT_COMPLETED = new("report.completed")
           REPORT_FAILED = new("report.failed")
+          DISPUTE_CREATED = new("dispute.created")
+          DISPUTE_UPDATED = new("dispute.updated")
+          DISPUTE_RESOLVED = new("dispute.resolved")
+          FILE_ACCEPTED = new("file.accepted")
+          FILE_REJECTED = new("file.rejected")
+          FILE_FAILED = new("file.failed")
           WILDCARD_ = new("*")
         end
 

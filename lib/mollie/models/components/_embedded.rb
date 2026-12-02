@@ -24,7 +24,9 @@ module Mollie
               Models::Components::SalesInvoiceResponse,
               Models::Components::TransferResponse,
               Models::Components::DraftTransferResponse,
-              Models::Components::BusinessAccountResponse
+              Models::Components::BusinessAccountResponse,
+              Models::Components::EntityDispute,
+              Models::Components::EntityFile
             )
           ),
           {'format_json': {'letter_case': ::Mollie::Utils.field_name("entity")}}
@@ -43,7 +45,9 @@ module Mollie
                 Models::Components::SalesInvoiceResponse,
                 Models::Components::TransferResponse,
                 Models::Components::DraftTransferResponse,
-                Models::Components::BusinessAccountResponse
+                Models::Components::BusinessAccountResponse,
+                Models::Components::EntityDispute,
+                Models::Components::EntityFile
               )
             )
           )
