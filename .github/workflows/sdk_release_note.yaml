@@ -51,7 +51,7 @@ jobs:
               --arg summary "$SUMMARY" \
               --arg url "https://github.com/mollie/mollie-ruby-sdk/releases/tag/v$VERSION" '{
                 embeds: [{
-                  color: 13382701,
+                  color: 2326507,
                   title: ("<:ruby:1575162401828110337> Ruby `v" + $version + "` is out 🎉"),
                   description: ("A shiny new version just dropped! ✨\nWhat changed? **Great question, glad you asked!**\n\n" + $summary + "\n\nCheck it out [here](" + $url + ")"),
                   url: $url
