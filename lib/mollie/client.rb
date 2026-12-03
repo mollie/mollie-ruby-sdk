@@ -43,6 +43,8 @@ module Mollie
       :wallets,
       :payment_links,
       :terminals,
+      :disputes,
+      :files,
       :delayed_routing,
       :customers,
       :mandates,
@@ -173,6 +175,8 @@ module Mollie
       @wallets = Wallets.new(@sdk_configuration)
       @payment_links = PaymentLinks.new(@sdk_configuration)
       @terminals = Terminals.new(@sdk_configuration)
+      @disputes = Disputes.new(@sdk_configuration)
+      @files = Files.new(@sdk_configuration)
       @delayed_routing = DelayedRouting.new(@sdk_configuration)
       @customers = Customers.new(@sdk_configuration)
       @mandates = Mandates.new(@sdk_configuration)

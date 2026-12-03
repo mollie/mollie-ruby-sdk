@@ -30,6 +30,8 @@ module Mollie
   autoload :Wallets, "mollie/wallets"
   autoload :PaymentLinks, "mollie/payment_links"
   autoload :Terminals, "mollie/terminals"
+  autoload :Disputes, "mollie/disputes"
+  autoload :Files, "mollie/files"
   autoload :DelayedRouting, "mollie/delayed_routing"
   autoload :Customers, "mollie/customers"
   autoload :Mandates, "mollie/mandates"

@@ -52,7 +52,7 @@ module Mollie
         # Full payload of the event.
         field(
           :embedded,
-          Crystalline::Nilable.new(Models::Components::Embedded),
+          Crystalline::Nilable.new(Models::Components::EntityWebhookEventEmbedded),
           {'format_json': {'letter_case': ::Mollie::Utils.field_name("_embedded")}}
         )
 
@@ -64,7 +64,7 @@ module Mollie
             entity_id: ::String,
             created_at: ::String,
             links: Models::Components::EntityWebhookEventLinks,
-            embedded: T.nilable(Models::Components::Embedded)
+            embedded: T.nilable(Models::Components::EntityWebhookEventEmbedded)
           )
             .void
         }

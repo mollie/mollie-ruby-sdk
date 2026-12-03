@@ -1,0 +1,10 @@
+# CreateDefenseRequestEvidence
+
+
+## Fields
+
+| Field                                                                   | Type                                                                    | Required                                                                | Description                                                             | Example                                                                 |
+| ----------------------------------------------------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `file_id`                                                               | *::String*                                                              | :heavy_check_mark:                                                      | The ID of an uploaded evidence file.                                    | file_1A2B3C4D5E                                                         |
+| `description`                                                           | *T.nilable(::String)*                                                   | :heavy_minus_sign:                                                      | A short description of the evidence.                                    | Shipping confirmation                                                   |
+| `type`                                                                  | [Models::Components::EvidenceType](../../models/shared/evidencetype.md) | :heavy_check_mark:                                                      | The type of evidence attached to a dispute defense.                     | shipping-proof                                                          |

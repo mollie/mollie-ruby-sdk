@@ -218,12 +218,28 @@ end
 * [list](docs/sdks/delayedrouting/README.md#list) - List payment routes
 * [get](docs/sdks/delayedrouting/README.md#get) - Get a delayed route
 
+### [Disputes](docs/sdks/disputes/README.md)
+
+* [list_for_payment](docs/sdks/disputes/README.md#list_for_payment) - List payment disputes
+* [list](docs/sdks/disputes/README.md#list) - List disputes
+* [get](docs/sdks/disputes/README.md#get) - Get dispute
+* [list_defenses](docs/sdks/disputes/README.md#list_defenses) - List defenses
+* [create_defense](docs/sdks/disputes/README.md#create_defense) - Create defense
+* [create_resolution](docs/sdks/disputes/README.md#create_resolution) - Create dispute resolution
+* [get_defense](docs/sdks/disputes/README.md#get_defense) - Get defense
+
 ### [DraftTransfers](docs/sdks/drafttransfers/README.md)
 
 * [create](docs/sdks/drafttransfers/README.md#create) - Create draft transfer
 * [list](docs/sdks/drafttransfers/README.md#list) - List draft transfers
 * [get](docs/sdks/drafttransfers/README.md#get) - Get draft transfer
 * [cancel](docs/sdks/drafttransfers/README.md#cancel) - Cancel draft transfer
+
+### [Files](docs/sdks/files/README.md)
+
+* [list](docs/sdks/files/README.md#list) - List files
+* [upload](docs/sdks/files/README.md#upload) - Upload file
+* [get](docs/sdks/files/README.md#get) - Get file
 
 ### [Invoices](docs/sdks/invoices/README.md)
 

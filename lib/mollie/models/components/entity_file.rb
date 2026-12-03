@@ -58,12 +58,12 @@ module Mollie
 
         field(
           :purpose,
-          Models::Components::Purpose,
+          Models::Components::EntityFilePurpose,
           {
             'format_json': {
               'letter_case': ::Mollie::Utils.field_name("purpose"),
               required: true,
-              'decoder': ::Mollie::Utils.open_enum_from_string(Models::Components::Purpose, false)
+              'decoder': ::Mollie::Utils.open_enum_from_string(Models::Components::EntityFilePurpose, false)
             }
           }
         )
@@ -110,7 +110,7 @@ module Mollie
             expires_at: ::String,
             filename: ::String,
             size_in_bytes: ::Integer,
-            purpose: Models::Components::Purpose,
+            purpose: Models::Components::EntityFilePurpose,
             status: Models::Components::EntityFileStatus,
             links: Models::Components::EntityFileLinks,
             profile_id: T.nilable(::String),
