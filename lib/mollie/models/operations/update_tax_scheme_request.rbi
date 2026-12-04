@@ -1,0 +1,38 @@
+# typed: true
+# frozen_string_literal: true
+
+class Mollie::Models::Operations::UpdateTaxSchemeRequest
+  extend ::Crystalline::MetadataFields::ClassMethods
+end
+
+class Mollie::Models::Operations::UpdateTaxSchemeRequest
+  def tax_scheme_id
+  end
+
+  def tax_scheme_id=(str_)
+  end
+
+  def body
+  end
+
+  def body=(str_)
+  end
+
+  def idempotency_key
+  end
+
+  def idempotency_key=(str_)
+  end
+
+  def x_client_signature
+  end
+
+  def x_client_signature=(str_)
+  end
+
+  def x_client_signed_at
+  end
+
+  def x_client_signed_at=(str_)
+  end
+end
