@@ -54,7 +54,7 @@ end
 
 | Error Type                    | Status Code                   | Content Type                  |
 | ----------------------------- | ----------------------------- | ----------------------------- |
-| Models::Errors::ErrorResponse | 429                           | application/hal+json          |
+| Models::Errors::ErrorResponse | 401, 429                      | application/hal+json          |
 | Errors::APIError              | 4XX, 5XX                      | \*/\*                         |
 
 ## revoke
@@ -103,5 +103,5 @@ end
 
 | Error Type                    | Status Code                   | Content Type                  |
 | ----------------------------- | ----------------------------- | ----------------------------- |
-| Models::Errors::ErrorResponse | 429                           | application/hal+json          |
+| Models::Errors::ErrorResponse | 401, 429                      | application/hal+json          |
 | Errors::APIError              | 4XX, 5XX                      | \*/\*                         |

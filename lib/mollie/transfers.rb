@@ -220,7 +220,7 @@ module Mollie
             "Unknown content type received"
           )
         end
-      elsif Utils.match_status_code(http_response.status, ["422", "429"])
+      elsif Utils.match_status_code(http_response.status, ["401", "422", "429"])
         if Utils.match_content_type(content_type, "application/hal+json")
           http_response = @sdk_configuration.hooks.after_success(
             hook_ctx: SDKHooks::AfterSuccessHookContext.new(
@@ -439,7 +439,7 @@ module Mollie
             "Unknown content type received"
           )
         end
-      elsif Utils.match_status_code(http_response.status, ["404", "429"])
+      elsif Utils.match_status_code(http_response.status, ["401", "404", "429"])
         if Utils.match_content_type(content_type, "application/hal+json")
           http_response = @sdk_configuration.hooks.after_success(
             hook_ctx: SDKHooks::AfterSuccessHookContext.new(

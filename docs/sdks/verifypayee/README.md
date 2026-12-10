@@ -153,6 +153,6 @@ end
 
 | Error Type                    | Status Code                   | Content Type                  |
 | ----------------------------- | ----------------------------- | ----------------------------- |
-| Models::Errors::ErrorResponse | 422, 429                      | application/hal+json          |
+| Models::Errors::ErrorResponse | 401, 422, 429                 | application/hal+json          |
 | Models::Errors::ErrorResponse | 503                           | application/hal+json          |
 | Errors::APIError              | 4XX, 5XX                      | \*/\*                         |

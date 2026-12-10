@@ -559,7 +559,7 @@ When custom error responses are specified for an operation, the SDK may also thr
 
 | Error Type                    | Status Code | Content Type         |
 | ----------------------------- | ----------- | -------------------- |
-| Models::Errors::ErrorResponse | 429         | application/hal+json |
+| Models::Errors::ErrorResponse | 401, 429    | application/hal+json |
 | Errors::APIError              | 4XX, 5XX    | \*/\*                |
 
 ### Example

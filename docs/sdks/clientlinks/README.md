@@ -194,5 +194,5 @@ end
 
 | Error Type                    | Status Code                   | Content Type                  |
 | ----------------------------- | ----------------------------- | ----------------------------- |
-| Models::Errors::ErrorResponse | 404, 422, 429                 | application/hal+json          |
+| Models::Errors::ErrorResponse | 401, 404, 422, 429            | application/hal+json          |
 | Errors::APIError              | 4XX, 5XX                      | \*/\*                         |
