@@ -46,6 +46,8 @@ module Mollie
           VIPPS = new("vipps")
           VOUCHER = new("voucher")
           WERO = new("wero")
+          # No longer available
+          GIROPAY = new("giropay")
           # Deprecated, use 'klarna' instead
           KLARNAPAYLATER = new("klarnapaylater")
           # Deprecated, use 'klarna' instead
@@ -54,6 +56,8 @@ module Mollie
           KLARNASLICEIT = new("klarnasliceit")
           # No longer available
           PAYCONIQ = new("payconiq")
+          # No longer available
+          SOFORT = new("sofort")
         end
 
         open!
