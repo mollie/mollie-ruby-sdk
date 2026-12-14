@@ -163,3 +163,13 @@ Based on:
 - [ruby v1.0.0-beta.6] .
 ### Releases
 - [Ruby Gems v1.0.0-beta.6] https://rubygems.org/gems/mollie-ruby-sdk/versions/1.0.0-beta.6 - .
+
+## 2026-12-14 10:03:47
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.814.3 (2.973.1) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [ruby v1.0.0-beta.7] .
+### Releases
+- [Ruby Gems v1.0.0-beta.7] https://rubygems.org/gems/mollie-ruby-sdk/versions/1.0.0-beta.7 - .

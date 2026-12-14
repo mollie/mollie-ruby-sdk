@@ -102,12 +102,6 @@ class Mollie::Models::Components::ListSettlementPaymentResponse
   def shipping_address=(str_)
   end
 
-  def customer_id
-  end
-
-  def customer_id=(str_)
-  end
-
   def settlement_amount
   end
 
@@ -208,6 +202,12 @@ class Mollie::Models::Components::ListSettlementPaymentResponse
   end
 
   def mandate_id=(str_)
+  end
+
+  def customer_id
+  end
+
+  def customer_id=(str_)
   end
 
   def settlement_id

@@ -140,12 +140,6 @@ module Mollie
           Crystalline::Nilable.new(Models::Components::PaymentAddress),
           {'format_json': {'letter_case': ::Mollie::Utils.field_name("shippingAddress")}}
         )
-
-        field(
-          :customer_id,
-          Crystalline::Nilable.new(::String),
-          {'format_json': {'letter_case': ::Mollie::Utils.field_name("customerId")}}
-        )
         # The URL your customer will be redirected to after the payment process.
         #
         # It could make sense for the redirectUrl to contain a unique identifier – like your order ID – so you can show the
@@ -339,6 +333,15 @@ module Mollie
           Crystalline::Nilable.new(::String),
           {'format_json': {'letter_case': ::Mollie::Utils.field_name("mandateId")}}
         )
+        # The ID of the [customer](get-customer) the payment is being created for. This is used primarily for recurring
+        # payments, but can also be used on regular payments to enable single-click payments.
+        #
+        # If `sequenceType` is set to `recurring`, this field is required.
+        field(
+          :customer_id,
+          Crystalline::Nilable.new(::String),
+          {'format_json': {'letter_case': ::Mollie::Utils.field_name("customerId")}}
+        )
         # The identifier referring to the [settlement](get-settlement) this payment was settled with.
         field(
           :settlement_id,
@@ -436,7 +439,6 @@ module Mollie
             amount_charged_back: T.nilable(Models::Components::PaymentResponseAmountChargedBack),
             billing_address: T.nilable(Models::Components::PaymentResponseBillingAddress),
             shipping_address: T.nilable(Models::Components::PaymentAddress),
-            customer_id: T.nilable(::String),
             redirect_url: T.nilable(::String),
             cancel_url: T.nilable(::String),
             webhook_url: T.nilable(::String),
@@ -453,6 +455,7 @@ module Mollie
             routing: T.nilable(T::Array[Models::Components::EntityPaymentRouteResponse]),
             subscription_id: T.nilable(::String),
             mandate_id: T.nilable(::String),
+            customer_id: T.nilable(::String),
             settlement_id: T.nilable(::String),
             order_id: T.nilable(::String),
             status_reason: T.nilable(Models::Components::StatusReason),
@@ -484,7 +487,6 @@ module Mollie
           amount_charged_back: nil,
           billing_address: nil,
           shipping_address: nil,
-          customer_id: nil,
           redirect_url: nil,
           cancel_url: nil,
           webhook_url: nil,
@@ -501,6 +503,7 @@ module Mollie
           routing: nil,
           subscription_id: nil,
           mandate_id: nil,
+          customer_id: nil,
           settlement_id: nil,
           order_id: nil,
           status_reason: nil,
@@ -529,7 +532,6 @@ module Mollie
           @amount_charged_back = amount_charged_back
           @billing_address = billing_address
           @shipping_address = shipping_address
-          @customer_id = customer_id
           @redirect_url = redirect_url
           @cancel_url = cancel_url
           @webhook_url = webhook_url
@@ -546,6 +548,7 @@ module Mollie
           @routing = routing
           @subscription_id = subscription_id
           @mandate_id = mandate_id
+          @customer_id = customer_id
           @settlement_id = settlement_id
           @order_id = order_id
           @status_reason = status_reason
@@ -578,7 +581,6 @@ module Mollie
           return false unless @amount_charged_back == other.amount_charged_back
           return false unless @billing_address == other.billing_address
           return false unless @shipping_address == other.shipping_address
-          return false unless @customer_id == other.customer_id
           return false unless @redirect_url == other.redirect_url
           return false unless @cancel_url == other.cancel_url
           return false unless @webhook_url == other.webhook_url
@@ -595,6 +597,7 @@ module Mollie
           return false unless @routing == other.routing
           return false unless @subscription_id == other.subscription_id
           return false unless @mandate_id == other.mandate_id
+          return false unless @customer_id == other.customer_id
           return false unless @settlement_id == other.settlement_id
           return false unless @order_id == other.order_id
           return false unless @status_reason == other.status_reason

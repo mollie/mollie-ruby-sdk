@@ -60,12 +60,6 @@ module Mollie
             }
           }
         )
-
-        field(
-          :customer_id,
-          Crystalline::Nilable.new(::String),
-          {'format_json': {'letter_case': ::Mollie::Utils.field_name("customerId")}}
-        )
         # The identifier referring to the [profile](get-profile) this entity belongs to.
         #
         # Most API credentials are linked to a single profile. In these cases the `profileId` can be omitted in the creation
@@ -391,6 +385,15 @@ module Mollie
           Crystalline::Nilable.new(::String),
           {'format_json': {'letter_case': ::Mollie::Utils.field_name("mandateId")}}
         )
+        # The ID of the [customer](get-customer) the payment is being created for. This is used primarily for recurring
+        # payments, but can also be used on regular payments to enable single-click payments.
+        #
+        # If `sequenceType` is set to `recurring`, this field is required.
+        field(
+          :customer_id,
+          Crystalline::Nilable.new(::String),
+          {'format_json': {'letter_case': ::Mollie::Utils.field_name("customerId")}}
+        )
         # The date the bank transfer payment should expire, in `YYYY-MM-DD` format. The minimum date is tomorrow, and the
         # maximum date is 100 days after tomorrow. Sending `null` has the same effect as omitting the field.
         #
@@ -425,7 +428,6 @@ module Mollie
             billing_address: T.nilable(Models::Components::PaymentRequestBillingAddress),
             shipping_address: T.nilable(Models::Components::PaymentAddress),
             sequence_type: T.nilable(Models::Components::SequenceType),
-            customer_id: T.nilable(::String),
             profile_id: T.nilable(::String),
             store_credentials: T.nilable(T::Boolean),
             apple_pay_payment_token: T.nilable(::String),
@@ -454,6 +456,7 @@ module Mollie
             application_fee: T.nilable(Models::Components::PaymentRequestApplicationFee),
             routing: T.nilable(T::Array[Models::Components::EntityPaymentRoute]),
             mandate_id: T.nilable(::String),
+            customer_id: T.nilable(::String),
             due_date: T.nilable(::String),
             testmode: T.nilable(T::Boolean)
           )
@@ -465,7 +468,6 @@ module Mollie
           billing_address: nil,
           shipping_address: nil,
           sequence_type: nil,
-          customer_id: nil,
           profile_id: nil,
           store_credentials: nil,
           apple_pay_payment_token: nil,
@@ -494,6 +496,7 @@ module Mollie
           application_fee: nil,
           routing: nil,
           mandate_id: nil,
+          customer_id: nil,
           due_date: nil,
           testmode: nil
         )
@@ -502,7 +505,6 @@ module Mollie
           @billing_address = billing_address
           @shipping_address = shipping_address
           @sequence_type = sequence_type
-          @customer_id = customer_id
           @profile_id = profile_id
           @store_credentials = store_credentials
           @apple_pay_payment_token = apple_pay_payment_token
@@ -531,6 +533,7 @@ module Mollie
           @application_fee = application_fee
           @routing = routing
           @mandate_id = mandate_id
+          @customer_id = customer_id
           @due_date = due_date
           @testmode = testmode
         end
@@ -543,7 +546,6 @@ module Mollie
           return false unless @billing_address == other.billing_address
           return false unless @shipping_address == other.shipping_address
           return false unless @sequence_type == other.sequence_type
-          return false unless @customer_id == other.customer_id
           return false unless @profile_id == other.profile_id
           return false unless @store_credentials == other.store_credentials
           return false unless @apple_pay_payment_token == other.apple_pay_payment_token
@@ -572,6 +574,7 @@ module Mollie
           return false unless @application_fee == other.application_fee
           return false unless @routing == other.routing
           return false unless @mandate_id == other.mandate_id
+          return false unless @customer_id == other.customer_id
           return false unless @due_date == other.due_date
           return false unless @testmode == other.testmode
           true

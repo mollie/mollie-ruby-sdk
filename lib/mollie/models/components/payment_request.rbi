@@ -36,12 +36,6 @@ class Mollie::Models::Components::PaymentRequest
   def sequence_type=(str_)
   end
 
-  def customer_id
-  end
-
-  def customer_id=(str_)
-  end
-
   def profile_id
   end
 
@@ -208,6 +202,12 @@ class Mollie::Models::Components::PaymentRequest
   end
 
   def mandate_id=(str_)
+  end
+
+  def customer_id
+  end
+
+  def customer_id=(str_)
   end
 
   def due_date
