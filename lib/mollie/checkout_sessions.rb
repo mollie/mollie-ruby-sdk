@@ -63,12 +63,6 @@ module Mollie
       http_headers: nil
     )
       # create - Create Checkout Session
-      # > 🚧 Beta feature
-      # >
-      # > This feature is currently in beta.
-      # >
-      # > The `shipping` and `requiredCustomerDetails` properties are still in private beta.
-      #
       # Create a Checkout Session to start a checkout process with Mollie Components.
       #
       # If set, this operation will use one of `api_key`, `advanced_access_token`, or `o_auth` from the global security.
@@ -277,12 +271,6 @@ module Mollie
       http_headers: nil
     )
       # get - Get Checkout Session
-      # > 🚧 Beta feature
-      # >
-      # > This feature is currently in beta.
-      # >
-      # > The `shipping` and `requiredCustomerDetails` properties are still in private beta.
-      #
       # Retrieve a Checkout Session to view its details and status to inform your customers about the checkout process.
       #
       # If set, this operation will use one of `api_key`, `advanced_access_token`, or `o_auth` from the global security.
