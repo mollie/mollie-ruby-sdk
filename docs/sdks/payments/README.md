@@ -2148,7 +2148,7 @@ req = Models::Operations::GetPaymentRequest.new(
 )
 res = s.payments.get(request: req)
 
-unless res.payment_response.nil?
+unless res.payment_response_embedded.nil?
   # handle response
 end
 
@@ -2175,7 +2175,7 @@ req = Models::Operations::GetPaymentRequest.new(
 )
 res = s.payments.get(request: req)
 
-unless res.payment_response.nil?
+unless res.payment_response_embedded.nil?
   # handle response
 end
 
@@ -2202,7 +2202,7 @@ req = Models::Operations::GetPaymentRequest.new(
 )
 res = s.payments.get(request: req)
 
-unless res.payment_response.nil?
+unless res.payment_response_embedded.nil?
   # handle response
 end
 

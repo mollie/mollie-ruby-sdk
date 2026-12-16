@@ -66,8 +66,7 @@ module Mollie
       # create - Create invoice template
       # > 🚧 Beta feature
       # >
-      # > This feature is currently in private beta, and the final specification may still change. To
-      # > join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+      # > This feature is currently in private beta, and the final specification may still change.
       #
       # Create a new invoice template for your organization.
       #
@@ -270,8 +269,7 @@ module Mollie
       # list - List invoice templates
       # > 🚧 Beta feature
       # >
-      # > This feature is currently in private beta, and the final specification may still change. To
-      # > join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+      # > This feature is currently in private beta, and the final specification may still change.
       #
       # Retrieve a paginated list of all invoice templates for your organization. If no invoice templates are available,
       # the resulting array will be empty.
@@ -513,8 +511,7 @@ module Mollie
       # get - Get invoice template
       # > 🚧 Beta feature
       # >
-      # > This feature is currently in private beta, and the final specification may still change. To
-      # > join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+      # > This feature is currently in private beta, and the final specification may still change.
       #
       # Retrieve a single invoice template by its ID.
       #
@@ -709,8 +706,7 @@ module Mollie
       # update - Update invoice template
       # > 🚧 Beta feature
       # >
-      # > This feature is currently in private beta, and the final specification may still change. To
-      # > join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+      # > This feature is currently in private beta, and the final specification may still change.
       #
       # Update one or more fields of an invoice template. Fields that are omitted are left unchanged. Updating a template
       # affects every client it is attached to.
@@ -908,8 +904,7 @@ module Mollie
       # delete - Delete invoice template
       # > 🚧 Beta feature
       # >
-      # > This feature is currently in private beta, and the final specification may still change. To
-      # > join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+      # > This feature is currently in private beta, and the final specification may still change.
       #
       # Delete an invoice template. All client billing configurations referencing it are detached from it as part of the
       # same operation.

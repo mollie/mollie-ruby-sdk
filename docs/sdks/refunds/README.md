@@ -207,7 +207,7 @@ req = Models::Operations::GetRefundRequest.new(
 )
 res = s.refunds.get(request: req)
 
-unless res.refund_response.nil?
+unless res.refund_response_embedded.nil?
   # handle response
 end
 

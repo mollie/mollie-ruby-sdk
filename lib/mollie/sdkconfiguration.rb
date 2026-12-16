@@ -98,9 +98,9 @@ module Mollie
       @globals = globals.nil? ? {} : globals
       @language = "ruby"
       @openapi_doc_version = "1.0.0"
-      @sdk_version = "1.0.0-beta.8"
+      @sdk_version = "1.0.0-beta.9"
       @gen_version = "2.973.3"
-      @user_agent = "speakeasy-sdk/ruby 1.0.0-beta.8 2.973.3 1.0.0 mollie-ruby-sdk"
+      @user_agent = "speakeasy-sdk/ruby 1.0.0-beta.9 2.973.3 1.0.0 mollie-ruby-sdk"
     end
 
     sig { returns([::String, T::Hash[::Symbol, ::String]]) }

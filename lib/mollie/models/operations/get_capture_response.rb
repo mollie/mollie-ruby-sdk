@@ -18,22 +18,22 @@ module Mollie
         # Raw HTTP response; suitable for custom response parsing
         field :raw_response, ::Faraday::Response
         # The capture object.
-        field :capture_response, Crystalline::Nilable.new(Models::Components::CaptureResponse)
+        field :capture_response_embedded, Crystalline::Nilable.new(Models::Components::CaptureResponseEmbedded)
 
         sig {
           params(
             content_type: ::String,
             status_code: ::Integer,
             raw_response: ::Faraday::Response,
-            capture_response: T.nilable(Models::Components::CaptureResponse)
+            capture_response_embedded: T.nilable(Models::Components::CaptureResponseEmbedded)
           )
             .void
         }
-        def initialize(content_type:, status_code:, raw_response:, capture_response: nil)
+        def initialize(content_type:, status_code:, raw_response:, capture_response_embedded: nil)
           @content_type = content_type
           @status_code = status_code
           @raw_response = raw_response
-          @capture_response = capture_response
+          @capture_response_embedded = capture_response_embedded
         end
 
         sig { params(other: T.untyped).returns(T::Boolean) }
@@ -42,7 +42,7 @@ module Mollie
           return false unless @content_type == other.content_type
           return false unless @status_code == other.status_code
           return false unless @raw_response == other.raw_response
-          return false unless @capture_response == other.capture_response
+          return false unless @capture_response_embedded == other.capture_response_embedded
           true
         end
       end

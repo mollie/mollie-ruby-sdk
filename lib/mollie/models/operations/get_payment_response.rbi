@@ -24,9 +24,9 @@ class Mollie::Models::Operations::GetPaymentResponse
   def raw_response=(str_)
   end
 
-  def payment_response
+  def payment_response_embedded
   end
 
-  def payment_response=(str_)
+  def payment_response_embedded=(str_)
   end
 end

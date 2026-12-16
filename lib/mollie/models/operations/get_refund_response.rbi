@@ -24,9 +24,9 @@ class Mollie::Models::Operations::GetRefundResponse
   def raw_response=(str_)
   end
 
-  def refund_response
+  def refund_response_embedded
   end
 
-  def refund_response=(str_)
+  def refund_response_embedded=(str_)
   end
 end

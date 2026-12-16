@@ -7,6 +7,11 @@ module Mollie
   module Models
     module Components
       # PaymentDetailsFailureReasonResponse - A failure code to help understand why the payment failed.
+      #
+      # Note: `Unknown reason` is a PPRO-specific fallback value and is returned
+      # as-is (title case, with a space), unlike every other value in this enum.
+      # It's distinct from `unknown_reason`, which is the equivalent fallback for
+      # card payments.
       class PaymentDetailsFailureReasonResponse
         include ::Crystalline::Enum
         enums do
@@ -18,13 +23,16 @@ module Mollie
           CARD_EXPIRED = new("card_expired")
           INACTIVE_CARD = new("inactive_card")
           INSUFFICIENT_FUNDS = new("insufficient_funds")
+          INVALID_ACCOUNT = new("invalid_account")
           INVALID_CVV = new("invalid_cvv")
           INVALID_CARD_HOLDER_NAME = new("invalid_card_holder_name")
           INVALID_CARD_NUMBER = new("invalid_card_number")
           INVALID_CARD_TYPE = new("invalid_card_type")
           POSSIBLE_FRAUD = new("possible_fraud")
           REFUSED_BY_ISSUER = new("refused_by_issuer")
-          UNKNOWN_REASON = new("unknown_reason")
+          SHOPPER_BLOCKED_CARD = new("shopper_blocked_card")
+          UNKNOWN_REASON_LOWER = new("unknown_reason")
+          UNKNOWN_REASON_MIXED = new("Unknown reason")
         end
 
         open!

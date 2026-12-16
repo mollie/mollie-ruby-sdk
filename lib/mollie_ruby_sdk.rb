@@ -20,6 +20,7 @@ module Mollie
   autoload :Webhooks, "mollie/webhooks"
   autoload :WebhookEvents, "mollie/webhook_events"
   autoload :BalanceTransfers, "mollie/balance_transfers"
+  autoload :ResellPricing, "mollie/resell_pricing"
   autoload :InvoiceTemplates, "mollie/invoice_templates"
   autoload :TaxSchemes, "mollie/tax_schemes"
   autoload :Payments, "mollie/payments"

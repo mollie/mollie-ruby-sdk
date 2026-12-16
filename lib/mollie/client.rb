@@ -33,6 +33,7 @@ module Mollie
       :webhooks,
       :webhook_events,
       :balance_transfers,
+      :resell_pricing,
       :invoice_templates,
       :tax_schemes,
       :payments,
@@ -167,6 +168,7 @@ module Mollie
       @webhooks = Webhooks.new(@sdk_configuration)
       @webhook_events = WebhookEvents.new(@sdk_configuration)
       @balance_transfers = BalanceTransfers.new(@sdk_configuration)
+      @resell_pricing = ResellPricing.new(@sdk_configuration)
       @invoice_templates = InvoiceTemplates.new(@sdk_configuration)
       @tax_schemes = TaxSchemes.new(@sdk_configuration)
       @payments = Payments.new(@sdk_configuration)

@@ -269,6 +269,11 @@ module Mollie
           {'format_json': {'letter_case': ::Mollie::Utils.field_name("cardIssuer")}}
         )
         # A failure code to help understand why the payment failed.
+        #
+        # Note: `Unknown reason` is a PPRO-specific fallback value and is returned
+        # as-is (title case, with a space), unlike every other value in this enum.
+        # It's distinct from `unknown_reason`, which is the equivalent fallback for
+        # card payments.
         field(
           :failure_reason,
           Crystalline::Nilable.new(Models::Components::PaymentDetailsFailureReasonResponse),

@@ -146,7 +146,7 @@ req = Models::Operations::GetChargebackRequest.new(
 )
 res = s.chargebacks.get(request: req)
 
-unless res.entity_chargeback.nil?
+unless res.entity_chargeback_embedded.nil?
   # handle response
 end
 
@@ -174,7 +174,7 @@ req = Models::Operations::GetChargebackRequest.new(
 )
 res = s.chargebacks.get(request: req)
 
-unless res.entity_chargeback.nil?
+unless res.entity_chargeback_embedded.nil?
   # handle response
 end
 

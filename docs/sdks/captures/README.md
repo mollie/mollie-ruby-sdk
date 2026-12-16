@@ -215,7 +215,7 @@ req = Models::Operations::GetCaptureRequest.new(
 )
 res = s.captures.get(request: req)
 
-unless res.capture_response.nil?
+unless res.capture_response_embedded.nil?
   # handle response
 end
 
@@ -243,7 +243,7 @@ req = Models::Operations::GetCaptureRequest.new(
 )
 res = s.captures.get(request: req)
 
-unless res.capture_response.nil?
+unless res.capture_response_embedded.nil?
   # handle response
 end
 

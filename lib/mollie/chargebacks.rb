@@ -397,12 +397,12 @@ module Mollie
             response: http_response
           )
           response_data = http_response.env.response_body
-          obj = Crystalline.unmarshal_json(::JSON.parse(response_data), Models::Components::EntityChargeback)
+          obj = Crystalline.unmarshal_json(::JSON.parse(response_data), Models::Components::EntityChargebackEmbedded)
           response = Models::Operations::GetChargebackResponse.new(
             status_code: http_response.status,
             content_type: content_type,
             raw_response: http_response,
-            entity_chargeback: T.unsafe(obj)
+            entity_chargeback_embedded: T.unsafe(obj)
           )
 
           return response

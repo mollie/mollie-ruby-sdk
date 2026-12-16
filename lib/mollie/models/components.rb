@@ -48,6 +48,10 @@ module Mollie
       autoload :CaptureMode, "mollie/models/components/capture_mode.rb"
       autoload :CaptureModeResponse, "mollie/models/components/capture_mode_response.rb"
       autoload :CaptureResponse, "mollie/models/components/capture_response.rb"
+      autoload :CaptureResponseEmbedded, "mollie/models/components/capture_response_embedded.rb"
+      autoload :CaptureResponseEmbeddedEmbedded, "mollie/models/components/capture_response_embedded_embedded.rb"
+      autoload :CaptureResponseEmbeddedLinks, "mollie/models/components/capture_response_embedded_links.rb"
+      autoload :CaptureResponseEmbeddedStatus, "mollie/models/components/capture_response_embedded_status.rb"
       autoload :CaptureResponseLinks, "mollie/models/components/capture_response_links.rb"
       autoload :CaptureResponseStatus, "mollie/models/components/capture_response_status.rb"
       autoload :Chargebacks, "mollie/models/components/chargebacks.rb"
@@ -55,6 +59,7 @@ module Mollie
       autoload :ClientLinkRequestAddress, "mollie/models/components/client_link_request_address.rb"
       autoload :ClientLinkResponse, "mollie/models/components/client_link_response.rb"
       autoload :ClientLinkResponseLinks, "mollie/models/components/client_link_response_links.rb"
+      autoload :ClientSegmentAssociationRequest, "mollie/models/components/client_segment_association_request.rb"
       autoload :Close, "mollie/models/components/close.rb"
       autoload :Code, "mollie/models/components/code.rb"
       autoload :Company, "mollie/models/components/company.rb"
@@ -131,6 +136,10 @@ module Mollie
       autoload :EntityCapabilityRequirementLinks, "mollie/models/components/entity_capability_requirement_links.rb"
       autoload :EntityCapture, "mollie/models/components/entity_capture.rb"
       autoload :EntityChargeback, "mollie/models/components/entity_chargeback.rb"
+      autoload :EntityChargebackEmbedded, "mollie/models/components/entity_chargeback_embedded.rb"
+      autoload :EntityChargebackEmbeddedEmbedded, "mollie/models/components/entity_chargeback_embedded_embedded.rb"
+      autoload :EntityChargebackEmbeddedLinks, "mollie/models/components/entity_chargeback_embedded_links.rb"
+      autoload :EntityChargebackEmbeddedReason, "mollie/models/components/entity_chargeback_embedded_reason.rb"
       autoload :EntityChargebackLinks, "mollie/models/components/entity_chargeback_links.rb"
       autoload :EntityChargebackReason, "mollie/models/components/entity_chargeback_reason.rb"
       autoload :EntityCustomer, "mollie/models/components/entity_customer.rb"
@@ -181,6 +190,11 @@ module Mollie
       autoload :EntityPairingCodeDetails, "mollie/models/components/entity_pairing_code_details.rb"
       autoload :EntityPairingCodeQrCode, "mollie/models/components/entity_pairing_code_qrcode.rb"
       autoload :EntityPairingCodeStatus, "mollie/models/components/entity_pairing_code_status.rb"
+      autoload :EntityPartnerClient, "mollie/models/components/entity_partner_client.rb"
+      autoload :EntityPartnerClientEmbedded, "mollie/models/components/entity_partner_client_embedded.rb"
+      autoload :EntityPartnerClientLinks, "mollie/models/components/entity_partner_client_links.rb"
+      autoload :EntityPartnerClientCommission, "mollie/models/components/entity_partner_client_commission.rb"
+      autoload :EntityPartnerClientPricingSegment, "mollie/models/components/entity_partner_client_pricingsegment.rb"
       autoload :EntityPaymentRoute, "mollie/models/components/entity_payment_route.rb"
       autoload :EntityPaymentRouteResponse, "mollie/models/components/entity_payment_route_response.rb"
       autoload :EntityPaymentRouteResponseLinks, "mollie/models/components/entity_payment_route_response_links.rb"
@@ -193,9 +207,14 @@ module Mollie
       autoload :EntityPayoutResponseLinks, "mollie/models/components/entity_payout_response_links.rb"
       autoload :EntityPermission, "mollie/models/components/entity_permission.rb"
       autoload :EntityPermissionLinks, "mollie/models/components/entity_permission_links.rb"
+      autoload :EntityPricingRate, "mollie/models/components/entity_pricing_rate.rb"
+      autoload :EntityPricingRateEmbedded, "mollie/models/components/entity_pricing_rate_embedded.rb"
+      autoload :EntityPricingSegment, "mollie/models/components/entity_pricing_segment.rb"
+      autoload :EntityProductVariant, "mollie/models/components/entity_product_variant.rb"
       autoload :EntityReport, "mollie/models/components/entity_report.rb"
       autoload :EntityReportLinks, "mollie/models/components/entity_report_links.rb"
       autoload :EntityReportStatus, "mollie/models/components/entity_report_status.rb"
+      autoload :EntitySegmentClient, "mollie/models/components/entity_segment_client.rb"
       autoload :EntitySettlement, "mollie/models/components/entity_settlement.rb"
       autoload :EntitySettlementAmount, "mollie/models/components/entity_settlement_amount.rb"
       autoload :EntitySettlementStatus, "mollie/models/components/entity_settlement_status.rb"
@@ -237,6 +256,7 @@ module Mollie
       autoload :EvidenceTypeResponse, "mollie/models/components/evidence_type_response.rb"
       autoload :FeePrepayments, "mollie/models/components/fee_prepayments.rb"
       autoload :FilePurpose, "mollie/models/components/file_purpose.rb"
+      autoload :FixedRate, "mollie/models/components/fixedrate.rb"
       autoload :Giftcard, "mollie/models/components/giftcard.rb"
       autoload :GiftcardLinks, "mollie/models/components/giftcard_links.rb"
       autoload :GiftcardStatus, "mollie/models/components/giftcard_status.rb"
@@ -309,6 +329,14 @@ module Mollie
       autoload :ListEntityMethodIssuerImage, "mollie/models/components/list_entity_method_issuer_image.rb"
       autoload :ListEntityMethodMaximumAmount, "mollie/models/components/list_entity_method_maximumamount.rb"
       autoload :ListEntityMethodMinimumAmount, "mollie/models/components/list_entity_method_minimumamount.rb"
+      autoload :ListEntityPartnerClient, "mollie/models/components/list_entity_partner_client.rb"
+      autoload :ListEntityPartnerClientEmbedded, "mollie/models/components/list_entity_partner_client_embedded.rb"
+      autoload :ListEntityPartnerClientLinks, "mollie/models/components/list_entity_partner_client_links.rb"
+      autoload :ListEntityPartnerClientCommission, "mollie/models/components/list_entity_partner_client_commission.rb"
+      autoload(
+        :ListEntityPartnerClientPricingSegment,
+        "mollie/models/components/list_entity_partner_client_pricingsegment.rb"
+      )
       autoload :ListEntityPayout, "mollie/models/components/list_entity_payout.rb"
       autoload :ListEntityPayoutLinks, "mollie/models/components/list_entity_payout_links.rb"
       autoload :ListEntityPermission, "mollie/models/components/list_entity_permission.rb"
@@ -536,6 +564,35 @@ module Mollie
       autoload :PaymentRequestBillingAddress, "mollie/models/components/payment_request_billingaddress.rb"
       autoload :PaymentRequestLine, "mollie/models/components/payment_request_line.rb"
       autoload :PaymentResponse, "mollie/models/components/payment_response.rb"
+      autoload :PaymentResponseEmbedded, "mollie/models/components/payment_response_embedded.rb"
+      autoload :PaymentResponseEmbeddedEmbedded, "mollie/models/components/payment_response_embedded_embedded.rb"
+      autoload :PaymentResponseEmbeddedLinks, "mollie/models/components/payment_response_embedded_links.rb"
+      autoload(
+        :PaymentResponseEmbeddedAmountCaptured,
+        "mollie/models/components/payment_response_embedded_amountcaptured.rb"
+      )
+      autoload(
+        :PaymentResponseEmbeddedAmountChargedBack,
+        "mollie/models/components/payment_response_embedded_amountchargedback.rb"
+      )
+      autoload(
+        :PaymentResponseEmbeddedAmountRefunded,
+        "mollie/models/components/payment_response_embedded_amountrefunded.rb"
+      )
+      autoload(
+        :PaymentResponseEmbeddedAmountRemaining,
+        "mollie/models/components/payment_response_embedded_amountremaining.rb"
+      )
+      autoload(
+        :PaymentResponseEmbeddedApplicationFee,
+        "mollie/models/components/payment_response_embedded_applicationfee.rb"
+      )
+      autoload(
+        :PaymentResponseEmbeddedBillingAddress,
+        "mollie/models/components/payment_response_embedded_billingaddress.rb"
+      )
+      autoload :PaymentResponseEmbeddedLine, "mollie/models/components/payment_response_embedded_line.rb"
+      autoload :PaymentResponseEmbeddedStatus, "mollie/models/components/payment_response_embedded_status.rb"
       autoload :PaymentResponseLinks, "mollie/models/components/payment_response_links.rb"
       autoload :PaymentResponseAmountCaptured, "mollie/models/components/payment_response_amountcaptured.rb"
       autoload :PaymentResponseAmountChargedBack, "mollie/models/components/payment_response_amountchargedback.rb"
@@ -553,6 +610,9 @@ module Mollie
       autoload :PendingBalance, "mollie/models/components/pendingbalance.rb"
       autoload :Periods, "mollie/models/components/periods.rb"
       autoload :Pricing, "mollie/models/components/pricing.rb"
+      autoload :PricingRateSource, "mollie/models/components/pricing_rate_source.rb"
+      autoload :ProductVariantTaxCategory, "mollie/models/components/product_variant_tax_category.rb"
+      autoload :ProductVariantType, "mollie/models/components/product_variant_type.rb"
       autoload :ProfileRequest, "mollie/models/components/profile_request.rb"
       autoload :ProfileResponse, "mollie/models/components/profile_response.rb"
       autoload :ProfileResponseLinks, "mollie/models/components/profile_response_links.rb"
@@ -571,6 +631,19 @@ module Mollie
       autoload :RefundRequestSource, "mollie/models/components/refund_request_source.rb"
       autoload :RefundRequestType, "mollie/models/components/refund_request_type.rb"
       autoload :RefundResponse, "mollie/models/components/refund_response.rb"
+      autoload :RefundResponseEmbedded, "mollie/models/components/refund_response_embedded.rb"
+      autoload :RefundResponseEmbeddedEmbedded, "mollie/models/components/refund_response_embedded_embedded.rb"
+      autoload :RefundResponseEmbeddedLinks, "mollie/models/components/refund_response_embedded_links.rb"
+      autoload(
+        :RefundResponseEmbeddedExternalReference,
+        "mollie/models/components/refund_response_embedded_externalreference.rb"
+      )
+      autoload(
+        :RefundResponseEmbeddedRoutingReversal,
+        "mollie/models/components/refund_response_embedded_routingreversal.rb"
+      )
+      autoload :RefundResponseEmbeddedSource, "mollie/models/components/refund_response_embedded_source.rb"
+      autoload :RefundResponseEmbeddedStatus, "mollie/models/components/refund_response_embedded_status.rb"
       autoload :RefundResponseLinks, "mollie/models/components/refund_response_links.rb"
       autoload :RefundResponseExternalReference, "mollie/models/components/refund_response_externalreference.rb"
       autoload :RefundResponseRoutingReversal, "mollie/models/components/refund_response_routingreversal.rb"
@@ -634,6 +707,7 @@ module Mollie
       autoload :SalesInvoiceVatModeResponse, "mollie/models/components/sales_invoice_vat_mode_response.rb"
       autoload :SalesInvoiceVatScheme, "mollie/models/components/sales_invoice_vat_scheme.rb"
       autoload :SalesInvoiceVatSchemeResponse, "mollie/models/components/sales_invoice_vat_scheme_response.rb"
+      autoload :SegmentRequest, "mollie/models/components/segment_request.rb"
       autoload :SequenceType, "mollie/models/components/sequence_type.rb"
       autoload :SequenceTypeResponse, "mollie/models/components/sequence_type_response.rb"
       autoload :SessionLineItem, "mollie/models/components/session_line_item.rb"
@@ -740,6 +814,7 @@ module Mollie
       )
       autoload :UnmatchedCreditTransferStatus, "mollie/models/components/unmatched_credit_transfer_status.rb"
       autoload :UpdateInvoiceTemplateRequest, "mollie/models/components/update_invoice_template_request.rb"
+      autoload :UpdatePricingRateRequest, "mollie/models/components/update_pricing_rate_request.rb"
       autoload :Url, "mollie/models/components/url.rb"
       autoload :UrlNullable, "mollie/models/components/url_nullable.rb"
       autoload :VerificationOfPayeeRequest, "mollie/models/components/verification_of_payee_request.rb"
