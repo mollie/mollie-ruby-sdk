@@ -61,7 +61,7 @@ end
 
 | Error Type                    | Status Code                   | Content Type                  |
 | ----------------------------- | ----------------------------- | ----------------------------- |
-| Models::Errors::ErrorResponse | 401, 404, 429                 | application/hal+json          |
+| Models::Errors::ErrorResponse | 400, 401, 404, 422, 429       | application/hal+json          |
 | Errors::APIError              | 4XX, 5XX                      | \*/\*                         |
 
 ## list
@@ -163,7 +163,7 @@ end
 
 | Error Type                    | Status Code                   | Content Type                  |
 | ----------------------------- | ----------------------------- | ----------------------------- |
-| Models::Errors::ErrorResponse | 401, 404, 429                 | application/hal+json          |
+| Models::Errors::ErrorResponse | 400, 401, 404, 422, 429       | application/hal+json          |
 | Errors::APIError              | 4XX, 5XX                      | \*/\*                         |
 
 ## update
@@ -251,7 +251,7 @@ end
 
 | Error Type                    | Status Code                   | Content Type                  |
 | ----------------------------- | ----------------------------- | ----------------------------- |
-| Models::Errors::ErrorResponse | 401, 404, 429                 | application/hal+json          |
+| Models::Errors::ErrorResponse | 400, 401, 404, 429            | application/hal+json          |
 | Errors::APIError              | 4XX, 5XX                      | \*/\*                         |
 
 ## delete
@@ -302,7 +302,7 @@ end
 
 | Error Type                    | Status Code                   | Content Type                  |
 | ----------------------------- | ----------------------------- | ----------------------------- |
-| Models::Errors::ErrorResponse | 401, 404, 429                 | application/hal+json          |
+| Models::Errors::ErrorResponse | 400, 401, 404, 429            | application/hal+json          |
 | Errors::APIError              | 4XX, 5XX                      | \*/\*                         |
 
 ## create_payment
@@ -2310,7 +2310,7 @@ end
 
 | Error Type                    | Status Code                   | Content Type                  |
 | ----------------------------- | ----------------------------- | ----------------------------- |
-| Models::Errors::ErrorResponse | 401, 422, 429                 | application/hal+json          |
+| Models::Errors::ErrorResponse | 400, 401, 404, 422, 429       | application/hal+json          |
 | Models::Errors::ErrorResponse | 503                           | application/hal+json          |
 | Errors::APIError              | 4XX, 5XX                      | \*/\*                         |
 
@@ -2344,7 +2344,7 @@ req = Models::Operations::ListCustomerPaymentsRequest.new(
 )
 res = s.customers.list_payments(request: req)
 
-unless res.object.nil?
+unless res.two_hundred.nil?
   # handle response
 end
 
@@ -2375,7 +2375,7 @@ req = Models::Operations::ListCustomerPaymentsRequest.new(
 )
 res = s.customers.list_payments(request: req)
 
-unless res.object.nil?
+unless res.two_hundred.nil?
   # handle response
 end
 
@@ -2406,7 +2406,7 @@ req = Models::Operations::ListCustomerPaymentsRequest.new(
 )
 res = s.customers.list_payments(request: req)
 
-unless res.object.nil?
+unless res.two_hundred.nil?
   # handle response
 end
 
@@ -2426,5 +2426,5 @@ end
 
 | Error Type                    | Status Code                   | Content Type                  |
 | ----------------------------- | ----------------------------- | ----------------------------- |
-| Models::Errors::ErrorResponse | 400, 401, 429                 | application/hal+json          |
+| Models::Errors::ErrorResponse | 400, 401, 404, 422, 429       | application/hal+json          |
 | Errors::APIError              | 4XX, 5XX                      | \*/\*                         |

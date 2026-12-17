@@ -20,22 +20,22 @@ module Mollie
         # Raw HTTP response; suitable for custom response parsing
         field :raw_response, ::Faraday::Response
         # A list of payment objects.
-        field :object, Crystalline::Nilable.new(Models::Operations::ListSubscriptionPaymentsResponseBody)
+        field :two_hundred, Crystalline::Nilable.new(Models::Components::TwoHundred)
 
         sig {
           params(
             content_type: ::String,
             status_code: ::Integer,
             raw_response: ::Faraday::Response,
-            object: T.nilable(Models::Operations::ListSubscriptionPaymentsResponseBody)
+            two_hundred: T.nilable(Models::Components::TwoHundred)
           )
             .void
         }
-        def initialize(content_type:, status_code:, raw_response:, object: nil)
+        def initialize(content_type:, status_code:, raw_response:, two_hundred: nil)
           @content_type = content_type
           @status_code = status_code
           @raw_response = raw_response
-          @object = object
+          @two_hundred = two_hundred
         end
 
         sig { params(other: T.untyped).returns(T::Boolean) }
@@ -44,7 +44,7 @@ module Mollie
           return false unless @content_type == other.content_type
           return false unless @status_code == other.status_code
           return false unless @raw_response == other.raw_response
-          return false unless @object == other.object
+          return false unless @two_hundred == other.two_hundred
           true
         end
 

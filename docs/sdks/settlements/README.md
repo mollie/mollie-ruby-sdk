@@ -119,7 +119,7 @@ end
 
 | Error Type                    | Status Code                   | Content Type                  |
 | ----------------------------- | ----------------------------- | ----------------------------- |
-| Models::Errors::ErrorResponse | 401, 404, 429                 | application/hal+json          |
+| Models::Errors::ErrorResponse | 400, 401, 404, 429            | application/hal+json          |
 | Errors::APIError              | 4XX, 5XX                      | \*/\*                         |
 
 ## get_open
@@ -169,7 +169,7 @@ end
 
 | Error Type                    | Status Code                   | Content Type                  |
 | ----------------------------- | ----------------------------- | ----------------------------- |
-| Models::Errors::ErrorResponse | 401, 429                      | application/hal+json          |
+| Models::Errors::ErrorResponse | 400, 401, 429                 | application/hal+json          |
 | Errors::APIError              | 4XX, 5XX                      | \*/\*                         |
 
 ## get_next
@@ -218,7 +218,7 @@ end
 
 | Error Type                    | Status Code                   | Content Type                  |
 | ----------------------------- | ----------------------------- | ----------------------------- |
-| Models::Errors::ErrorResponse | 401, 429                      | application/hal+json          |
+| Models::Errors::ErrorResponse | 400, 401, 429                 | application/hal+json          |
 | Errors::APIError              | 4XX, 5XX                      | \*/\*                         |
 
 ## list_payments

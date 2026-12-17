@@ -5,9 +5,9 @@
 
 module Mollie
   module Models
-    module Operations
+    module Components
 
-      class ListSubscriptionPaymentsEmbedded
+      class EmbeddedResponse
         extend T::Sig
         include Crystalline::MetadataFields
 

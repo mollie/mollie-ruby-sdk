@@ -5,9 +5,9 @@
 
 module Mollie
   module Models
-    module Operations
+    module Components
       # A list of payment objects.
-      class ListSubscriptionPaymentsResponseBody
+      class TwoHundred
         extend T::Sig
         include Crystalline::MetadataFields
 
@@ -20,7 +20,7 @@ module Mollie
 
         field(
           :embedded,
-          Models::Operations::ListSubscriptionPaymentsEmbedded,
+          Models::Components::EmbeddedResponse,
           {'format_json': {'letter_case': ::Mollie::Utils.field_name("_embedded"), required: true}}
         )
         # Links to help navigate through the lists of items. Every URL object will contain an `href` and a `type` field.
@@ -31,11 +31,7 @@ module Mollie
         )
 
         sig {
-          params(
-            count: ::Integer,
-            embedded: Models::Operations::ListSubscriptionPaymentsEmbedded,
-            links: Models::Components::ListLinks
-          )
+          params(count: ::Integer, embedded: Models::Components::EmbeddedResponse, links: Models::Components::ListLinks)
             .void
         }
         def initialize(count:, embedded:, links:)

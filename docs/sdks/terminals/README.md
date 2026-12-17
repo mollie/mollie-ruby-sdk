@@ -139,7 +139,7 @@ end
 
 | Error Type                    | Status Code                   | Content Type                  |
 | ----------------------------- | ----------------------------- | ----------------------------- |
-| Models::Errors::ErrorResponse | 401, 404, 429                 | application/hal+json          |
+| Models::Errors::ErrorResponse | 400, 401, 404, 429            | application/hal+json          |
 | Errors::APIError              | 4XX, 5XX                      | \*/\*                         |
 
 ## terminals_request_pairing_code
@@ -198,7 +198,7 @@ end
 
 | Error Type                    | Status Code                   | Content Type                  |
 | ----------------------------- | ----------------------------- | ----------------------------- |
-| Models::Errors::ErrorResponse | 401, 403, 422, 429            | application/hal+json          |
+| Models::Errors::ErrorResponse | 400, 401, 403, 422, 429       | application/hal+json          |
 | Errors::APIError              | 4XX, 5XX                      | \*/\*                         |
 
 ## terminals_list_pairing_codes
@@ -313,7 +313,7 @@ end
 
 | Error Type                    | Status Code                   | Content Type                  |
 | ----------------------------- | ----------------------------- | ----------------------------- |
-| Models::Errors::ErrorResponse | 401, 404, 429                 | application/hal+json          |
+| Models::Errors::ErrorResponse | 400, 401, 404, 429            | application/hal+json          |
 | Errors::APIError              | 4XX, 5XX                      | \*/\*                         |
 
 ## terminals_revoke_pairing_code
@@ -365,5 +365,5 @@ end
 
 | Error Type                    | Status Code                   | Content Type                  |
 | ----------------------------- | ----------------------------- | ----------------------------- |
-| Models::Errors::ErrorResponse | 401, 404, 422, 429            | application/hal+json          |
+| Models::Errors::ErrorResponse | 400, 401, 404, 422, 429       | application/hal+json          |
 | Errors::APIError              | 4XX, 5XX                      | \*/\*                         |

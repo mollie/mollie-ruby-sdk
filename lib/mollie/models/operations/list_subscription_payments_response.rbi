@@ -24,9 +24,9 @@ class Mollie::Models::Operations::ListSubscriptionPaymentsResponse
   def raw_response=(str_)
   end
 
-  def object
+  def two_hundred
   end
 
-  def object=(str_)
+  def two_hundred=(str_)
   end
 end

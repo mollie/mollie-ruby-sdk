@@ -6,7 +6,9 @@
 module Mollie
   module Models
     module Components
+      autoload :TwoHundred, "mollie/models/components/two_hundred.rb"
       autoload :Security, "mollie/models/components/security.rb"
+      autoload :EmbeddedResponse, "mollie/models/components/_embedded_response.rb"
       autoload :Links, "mollie/models/components/_links.rb"
       autoload :AccountCurrency, "mollie/models/components/account_currency.rb"
       autoload :AccountDetails, "mollie/models/components/account_details.rb"

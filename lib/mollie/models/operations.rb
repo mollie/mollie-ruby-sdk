@@ -361,8 +361,6 @@ module Mollie
         :ListConnectBalanceTransfersResponse,
         "mollie/models/operations/list_connect_balance_transfers_response.rb"
       )
-      autoload :ListCustomerPaymentsResponseBody, "mollie/models/operations/list_customer_payments_responsebody.rb"
-      autoload :ListCustomerPaymentsEmbedded, "mollie/models/operations/list_customer_payments_embedded.rb"
       autoload :ListCustomerPaymentsResponse, "mollie/models/operations/list_customer_payments_response.rb"
       autoload :ListCustomersResponseBody, "mollie/models/operations/list_customers_responsebody.rb"
       autoload :ListCustomersEmbedded, "mollie/models/operations/list_customers_embedded.rb"
@@ -453,11 +451,6 @@ module Mollie
       autoload :ListSettlementsResponseBody, "mollie/models/operations/list_settlements_responsebody.rb"
       autoload :ListSettlementsEmbedded, "mollie/models/operations/list_settlements_embedded.rb"
       autoload :ListSettlementsResponse, "mollie/models/operations/list_settlements_response.rb"
-      autoload(
-        :ListSubscriptionPaymentsResponseBody,
-        "mollie/models/operations/list_subscription_payments_responsebody.rb"
-      )
-      autoload :ListSubscriptionPaymentsEmbedded, "mollie/models/operations/list_subscription_payments_embedded.rb"
       autoload :ListSubscriptionPaymentsResponse, "mollie/models/operations/list_subscription_payments_response.rb"
       autoload :ListSubscriptionsResponseBody, "mollie/models/operations/list_subscriptions_responsebody.rb"
       autoload :ListSubscriptionsEmbedded, "mollie/models/operations/list_subscriptions_embedded.rb"

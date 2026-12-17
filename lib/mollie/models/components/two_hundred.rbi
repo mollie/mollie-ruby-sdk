@@ -1,11 +1,11 @@
 # typed: true
 # frozen_string_literal: true
 
-class Mollie::Models::Operations::ListSubscriptionPaymentsResponseBody
+class Mollie::Models::Components::TwoHundred
   extend ::Crystalline::MetadataFields::ClassMethods
 end
 
-class Mollie::Models::Operations::ListSubscriptionPaymentsResponseBody
+class Mollie::Models::Components::TwoHundred
   def count
   end
 
