@@ -15,6 +15,7 @@ module Mollie
           create-customer-payment
           create-subscription
           create-sales-invoice
+          terminals-request-pairing-code
         ].freeze,
         testmode: %w[
           create-webhook
@@ -45,6 +46,11 @@ module Mollie
           delete-sales-invoice
           create-transfer
           verify-payee
+          create-capture
+          create-payout
+          create-business-account
+          create-draft-transfer
+          cancel-draft-transfer
         ].freeze,
         custom_user_agent: [].freeze
       }.freeze,
