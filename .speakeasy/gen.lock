@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: a76ce462-91f2-4777-a0d1-dbc0a271cee2
 management:
-  docChecksum: 2e36357ff5aa3062eb12e41ddd504744
+  docChecksum: a5dd61f11711919a0fef0cff6e90c877
   docVersion: 1.0.0
-  speakeasyVersion: 1.814.5
-  generationVersion: 2.973.3
-  releaseVersion: 1.0.0-beta.10
-  configChecksum: 262d6e436fa1584a15bd81a97c15b034
+  speakeasyVersion: 1.814.7
+  generationVersion: 2.973.8
+  releaseVersion: 1.0.0-beta.11
+  configChecksum: c4a78f0fd4d6635edff310e041316a33
   repoURL: https://github.com/mollie/mollie-ruby-sdk.git
   installationURL: https://github.com/mollie/mollie-ruby-sdk
   published: true
 persistentEdits:
-  generation_id: ca0ce532-3726-4c74-a8a2-1c947723fa8f
-  pristine_commit_hash: 8feae18790146307e0237265951da17a1b672dc0
-  pristine_tree_hash: 520efa1150e2bec3c722d4dc2c7eac25952a1750
+  generation_id: 67e30292-5b9e-4106-ad23-7ec57cb95a25
+  pristine_commit_hash: c64d1a2540d9d76aaa3afb53b079c92ff6abac71
+  pristine_tree_hash: 3c5e7662d66910ad44e8e02511c75dc76e44fa92
 features:
   ruby:
     core: 3.11.38
@@ -51,8 +51,8 @@ trackedFiles:
     pristine_git_object: b0ea40558f3ca80dcf7d30b159d34a1e5ab33440
   Gemfile.lock:
     id: 21fb5836b499
-    last_write_checksum: sha1:efd82363d281224495c1df1889472500b0e9641b
-    pristine_git_object: 2d13599cb676f6a1576fa4f41369b4b8111b4707
+    last_write_checksum: sha1:cbcc942fe041ccf988a81ddc19ab83236cfa75f7
+    pristine_git_object: 51cedc72ec99734a13a02e8ce777ecbeeca542a9
   Rakefile:
     id: 44b7fa1ba503
     last_write_checksum: sha1:c572639efdae8c7b24141ee5c02d8f009e101ed8
@@ -919,8 +919,8 @@ trackedFiles:
     pristine_git_object: 2dcc9c31b2192db4ce66b63c07b1f6c047fbf966
   docs/models/components/entitywebhookeventtype.md:
     id: d091587d49ea
-    last_write_checksum: sha1:781c24d9db253b25d2e630876d9e45ac41fd2e99
-    pristine_git_object: ae9c914a6b0878a731c9f324f1c8d71a1a767e2b
+    last_write_checksum: sha1:2c866be4e03484a240fe305ae70c75a47d7164f2
+    pristine_git_object: 8b6127f71db2e2080a95e8fd10aeaa9be60236a9
   docs/models/components/entitywebhooklinks.md:
     id: e5a4ca2169c0
     last_write_checksum: sha1:ba6e7151b74b3a279c9eaf3a2a5466a48fa78d3d
@@ -2639,8 +2639,8 @@ trackedFiles:
     pristine_git_object: 61198dde92d9aee5a32cdf0d4780e455de49152d
   docs/models/components/webhookeventtypes.md:
     id: 023bc418a38f
-    last_write_checksum: sha1:d0f44abca2118b4d8f501e3da80ac93a5c041b3c
-    pristine_git_object: 2835d80d4c5abd6f1258ac5c72253c2e6ce347c5
+    last_write_checksum: sha1:4c89ae6804be012badec92641875e3f7b2ca5718
+    pristine_git_object: 1f6a148089366f2eac7bdf882e85bcb8dcab9f2f
   docs/models/components/webhookstatus.md:
     id: 8b7d0483cdcd
     last_write_checksum: sha1:919ca033b07b04891a3594d2aa41e8540397f620
@@ -6703,8 +6703,8 @@ trackedFiles:
     pristine_git_object: 48beeb167afa0401f455f4b941657b281ad1f275
   lib/mollie/models/components/entity_webhook_event_type.rb:
     id: 878d03c6ef4f
-    last_write_checksum: sha1:98e37ee2acc868e4937d08f164849c1c6f7e2ca6
-    pristine_git_object: 99d0b522e48a3f045a45bead86e2f248f0b6b875
+    last_write_checksum: sha1:7f4d7f423e365846d43287e11e1e4c40d5eb47da
+    pristine_git_object: 650c85da9f8ac9ae6b5c63b8757e6ee6848d0f71
   lib/mollie/models/components/entity_webhook_event_type.rbi:
     id: b083cee82c52
     last_write_checksum: sha1:bb9991024d612d1a5dc54d9caa1ba9fb940eb331
@@ -10135,8 +10135,8 @@ trackedFiles:
     pristine_git_object: eb1b8c205a653301c512fae43936cc64c2f20e5b
   lib/mollie/models/components/webhook_event_types.rb:
     id: a3969065ca69
-    last_write_checksum: sha1:d5b902022032429956dc737263e9774612dbb1e8
-    pristine_git_object: 3d8025aee12b3b9a321ec823013bbc21769b247e
+    last_write_checksum: sha1:7c2209879c0ea424a1ef186da4be0113eb6967ab
+    pristine_git_object: e400c1c2d1b57df7ed406a2c2cfac7d498ce27a2
   lib/mollie/models/components/webhook_event_types.rbi:
     id: f5c52d4c9feb
     last_write_checksum: sha1:409ab37a5e2cdb79cb8468896f54a1ce9d550b57
@@ -14351,8 +14351,8 @@ trackedFiles:
     pristine_git_object: f350d9b4a20d1681836aab58bafba582b2a96d1f
   lib/mollie/sdkconfiguration.rb:
     id: d210a4891e32
-    last_write_checksum: sha1:5556ae3e07f0f2812236da3c3595a8c7350c66be
-    pristine_git_object: 074363dcc81bfa80cc4a86e1098b64996b437ea9
+    last_write_checksum: sha1:918fa4f2d6bdb6f7c67c9ae9b86c9e671d0e9cd0
+    pristine_git_object: 2a509e216f78f124cbac3664c7670d5650003bf9
   lib/mollie/sdkconfiguration.rbi:
     id: c0ffd0c4f524
     last_write_checksum: sha1:736dfd8a0547d28fe74ce3d0e72adfcea4bdcc6c
@@ -14435,8 +14435,8 @@ trackedFiles:
     pristine_git_object: ac26cb2139a2881ac5679b7fc531e8ac515bfbf1
   mollie-ruby-sdk.gemspec:
     id: 1b774e05b6f3
-    last_write_checksum: sha1:f6084839de32167cbfd8e0b2f4c98e0479c8c2ac
-    pristine_git_object: 5ea33ed36687035db16712700b3d6133c23919f1
+    last_write_checksum: sha1:344c4b5698c08065153fd47ef57638c7b55a1bce
+    pristine_git_object: cfb110cdc217ee3d34a06b7d3b92aefec261adfb
   sorbet/config:
     id: 59392da43f94
     last_write_checksum: sha1:d02b32628dad70edc5929a9b9801d5e2dca15d40
@@ -20274,133 +20274,4 @@ examples:
         "400":
           application/hal+json: {"status": 404, "title": "Not Found", "detail": "The resource does not exist", "field": "description", "_links": {"documentation": {"href": "https://docs.mollie.com/errors", "type": "text/html"}}}
 examplesVersion: 1.0.2
-releaseNotes: |
-  ## Ruby SDK Changes:
-  * `client.oauth.generate()`:  `error.status[400]` **Added**
-  * `client.oauth.revoke()`:  `error.status[400]` **Added**
-  * `client.balances.get()`:  `error.status[400]` **Added**
-  * `client.balances.get_primary()`:  `error.status[400]` **Added**
-  * `client.balances.get_report()`:  `error.status[400]` **Added**
-  * `client.settlements.get()`:  `error.status[400]` **Added**
-  * `client.settlements.get_open()`:  `error.status[400]` **Added**
-  * `client.settlements.get_next()`:  `error.status[400]` **Added**
-  * `client.invoices.get()`:  `error.status[400]` **Added**
-  * `client.permissions.get()`:  `error.status[400]` **Added**
-  * `client.organizations.get()`:  `error.status[400]` **Added**
-  * `client.organizations.get_current()`:  `error.status[400]` **Added**
-  * `client.organizations.get_partner()`:  `error.status[400]` **Added**
-  * `client.profiles.create()`:  `error.status[400]` **Added**
-  * `client.profiles.get()`:  `error.status[400]` **Added**
-  * `client.profiles.update()`:  `error.status[400]` **Added**
-  * `client.profiles.delete()`:  `error.status[400]` **Added**
-  * `client.profiles.get_current()`:  `error.status[400]` **Added**
-  * `client.onboarding.get()`:  `error.status[400]` **Added**
-  * `client.onboarding.submit()`:  `error.status[400]` **Added**
-  * `client.capabilities.list()`:  `error.status[400]` **Added**
-  * `client.clients.get()`:  `error.status[400]` **Added**
-  * `client.clients.get_billing_configuration()`:  `error.status[400]` **Added**
-  * `client.client_links.create()`:  `error.status[400]` **Added**
-  * `client.webhooks.create()`:  `error.status[400]` **Added**
-  * `client.webhooks.update()`:  `error.status[400]` **Added**
-  * `client.webhooks.get()`:  `error.status[400]` **Added**
-  * `client.webhooks.delete()`:  `error.status[400]` **Added**
-  * `client.webhooks.test()`:  `error.status[400]` **Added**
-  * `client.balance_transfers.create()`:  `error.status[400]` **Added**
-  * `client.balance_transfers.get()`:  `error.status[400]` **Added**
-  * `client.resell_pricing.list()`:  `error.status[400]` **Added**
-  * `client.resell_pricing.get()`:  `error.status[400]` **Added**
-  * `client.resell_pricing.update()`:  `error.status[400]` **Added**
-  * `client.resell_pricing.delete()`:  `error.status[400]` **Added**
-  * `client.resell_pricing.list_segment_rates()`:  `error.status[400]` **Added**
-  * `client.resell_pricing.update_segment_rate()`:  `error.status[400]` **Added**
-  * `client.resell_pricing.delete_segment_rate()`:  `error.status[400]` **Added**
-  * `client.resell_pricing.list_segment_clients()`:  `error.status[400]` **Added**
-  * `client.resell_pricing.list_rates()`:  `error.status[400]` **Added**
-  * `client.resell_pricing.update_rate()`:  `error.status[400]` **Added**
-  * `client.resell_pricing.delete_rate()`:  `error.status[400]` **Added**
-  * `client.resell_pricing.list_clients()`:  `error.status[400]` **Added**
-  * `client.resell_pricing.list_client_rates()`:  `error.status[400]` **Added**
-  * `client.resell_pricing.get_client()`:  `error.status[400]` **Added**
-  * `client.resell_pricing.update_client_segment()`:  `error.status[400]` **Added**
-  * `client.invoice_templates.list()`:  `error.status[400]` **Added**
-  * `client.invoice_templates.get()`:  `error.status[400]` **Added**
-  * `client.invoice_templates.update()`:  `error.status[400]` **Added**
-  * `client.invoice_templates.delete()`:  `error.status[400]` **Added**
-  * `client.tax_schemes.list()`:  `error.status[400]` **Added**
-  * `client.tax_schemes.get()`:  `error.status[400]` **Added**
-  * `client.tax_schemes.update()`:  `error.status[400]` **Added**
-  * `client.tax_schemes.delete()`:  `error.status[400]` **Added**
-  * `client.payments.create()`:  `error.status[400]` **Added**
-  * `client.payments.list()`:  `error.status[422]` **Added**
-  * `client.payments.get()`:  `error.status[400]` **Added**
-  * `client.payments.update()`:  `error.status[400]` **Added**
-  * `client.payments.cancel()`:  `error.status[400]` **Added**
-  * `client.payments.release_authorization()`:  `error.status[400]` **Added**
-  * `client.unmatched_credit_transfers.get()`:  `error.status[400]` **Added**
-  * `client.unmatched_credit_transfers.match()`:  `error.status[400]` **Added**
-  * `client.unmatched_credit_transfers.return()`:  `error.status[400]` **Added**
-  * `client.checkout_sessions.create()`:  `error.status[400]` **Added**
-  * `client.checkout_sessions.get()`:  `error` **Changed**
-  * `client.methods.list()`:  `error.status[422]` **Added**
-  * `client.methods.all()`:  `error.status[422]` **Added**
-  * `client.methods.get()`:  `error.status[422]` **Added**
-  * `client.methods.enable()`:  `error` **Changed**
-  * `client.methods.disable()`:  `error` **Changed**
-  * `client.methods.enable_issuer()`:  `error` **Changed**
-  * `client.methods.disable_issuer()`:  `error` **Changed**
-  * `client.refunds.create()`:  `error.status[400]` **Added**
-  * `client.refunds.get()`:  `error.status[400]` **Added**
-  * `client.refunds.cancel()`:  `error` **Changed**
-  * `client.refunds.all()`:  `error.status[422]` **Added**
-  * `client.chargebacks.get()`:  `error.status[400]` **Added**
-  * `client.captures.create()`:  `error.status[400]` **Added**
-  * `client.captures.get()`:  `error.status[400]` **Added**
-  * `client.payment_links.create()`:  `error.status[400]` **Added**
-  * `client.payment_links.get()`:  `error.status[400]` **Added**
-  * `client.payment_links.update()`:  `error.status[400]` **Added**
-  * `client.payment_links.delete()`:  `error.status[400]` **Added**
-  * `client.payment_links.list_payments()`:  `error.status[404]` **Added**
-  * `client.terminals.get()`:  `error.status[400]` **Added**
-  * `client.terminals.terminals_request_pairing_code()`:  `error.status[400]` **Added**
-  * `client.terminals.terminals_get_pairing_code()`:  `error.status[400]` **Added**
-  * `client.terminals.terminals_revoke_pairing_code()`:  `error.status[400]` **Added**
-  * `client.disputes.list_for_payment()`:  `error.status[403]` **Added**
-  * `client.disputes.list()`:  `error.status[403]` **Added**
-  * `client.disputes.get()`:  `error` **Changed**
-  * `client.disputes.list_defenses()`:  `error.status[403]` **Added**
-  * `client.disputes.get_defense()`:  `error` **Changed**
-  * `client.files.list()`:  `error` **Changed**
-  * `client.files.get()`:  `error` **Changed**
-  * `client.delayed_routing.create()`:  `error.status[400]` **Added**
-  * `client.delayed_routing.list()`:  `error.status[400]` **Added**
-  * `client.delayed_routing.get()`:  `error.status[400]` **Added**
-  * `client.customers.create()`:  `error` **Changed**
-  * `client.customers.get()`:  `error` **Changed**
-  * `client.customers.update()`:  `error.status[400]` **Added**
-  * `client.customers.delete()`:  `error.status[400]` **Added**
-  * `client.customers.create_payment()`:  `error` **Changed**
-  * `client.customers.list_payments()`:  `error` **Changed**
-  * `client.mandates.create()`:  `error` **Changed**
-  * `client.mandates.get()`:  `error` **Changed**
-  * `client.mandates.revoke()`:  `error` **Changed**
-  * `client.subscriptions.create()`:  `error` **Changed**
-  * `client.subscriptions.get()`:  `error.status[400]` **Added**
-  * `client.subscriptions.update()`:  `error.status[400]` **Added**
-  * `client.subscriptions.cancel()`:  `error` **Changed**
-  * `client.subscriptions.all()`:  `error.status[422]` **Added**
-  * `client.subscriptions.list_payments()`:  `error` **Changed**
-  * `client.sales_invoices.create()`:  `error.status[400]` **Added**
-  * `client.sales_invoices.get()`:  `error.status[400]` **Added**
-  * `client.sales_invoices.update()`:  `error.status[400]` **Added**
-  * `client.sales_invoices.delete()`:  `error.status[400]` **Added**
-  * `client.accounts.get_account()`:  `error.status[400]` **Added**
-  * `client.accounts.get()`:  `error.status[400]` **Added**
-  * `client.transfers.create()`:  `error.status[400]` **Added**
-  * `client.transfers.get()`:  `error.status[400]` **Added**
-  * `client.verify_payee.create()`:  `error.status[400]` **Added**
-  * `client.draft_transfers.get()`:  `error.status[400]` **Added**
-  * `client.draft_transfers.cancel()`:  `error.status[400]` **Added**
-  * `client.payouts.create()`:  `error.status[400]` **Added**
-  * `client.payouts.list()`:  `error.status[403]` **Added**
-  * `client.payouts.get()`:  `error` **Changed**
-  * `client.payouts.cancel()`:  `error` **Changed**
+releaseNotes: "## Ruby SDK Changes:\n* `client.webhooks.create()`: \n  *  `request.body.event_types.union(Array<webhook-event-types>)[]` **Changed**\n  *  `response.event_types[]` **Changed**\n* `client.webhooks.list()`: \n  *  `request.event_types` **Changed**\n  *  `response._embedded.webhooks[].event_types[]` **Changed**\n* `client.webhooks.update()`: \n  *  `request.body.event_types.union(Array<webhook-event-types>)[]` **Changed**\n  *  `response.event_types[]` **Changed**\n* `client.webhooks.get()`:  `response.event_types[]` **Changed**\n* `client.webhook_events.get()`:  `response.type` **Changed**\n"
