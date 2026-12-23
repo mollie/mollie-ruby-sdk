@@ -129,6 +129,7 @@ req = Models::Operations::ListCapturesRequest.new(
   payment_id: 'tr_5B8cwPMGnU',
   from: 'cpt_vytxeTZskVKR7C7WgdSP3d',
   limit: 50,
+  embed: Models::Operations::ListCapturesEmbed::PAYMENT,
   idempotency_key: '123e4567-e89b-12d3-a456-426',
   x_client_signature: 'MEUCIQDx8sJvK3z...',
   x_client_signed_at: '2025-01-01T12:00:00Z'
@@ -158,6 +159,7 @@ req = Models::Operations::ListCapturesRequest.new(
   payment_id: 'tr_5B8cwPMGnU',
   from: 'cpt_vytxeTZskVKR7C7WgdSP3d',
   limit: 50,
+  embed: Models::Operations::ListCapturesEmbed::PAYMENT,
   idempotency_key: '123e4567-e89b-12d3-a456-426',
   x_client_signature: 'MEUCIQDx8sJvK3z...',
   x_client_signed_at: '2025-01-01T12:00:00Z'
@@ -209,13 +211,14 @@ s = ::Mollie::Client.new(
 req = Models::Operations::GetCaptureRequest.new(
   payment_id: 'tr_5B8cwPMGnU',
   capture_id: 'cpt_vytxeTZskVKR7C7WgdSP3d',
+  embed: Models::Operations::GetCaptureEmbed::PAYMENT,
   idempotency_key: '123e4567-e89b-12d3-a456-426',
   x_client_signature: 'MEUCIQDx8sJvK3z...',
   x_client_signed_at: '2025-01-01T12:00:00Z'
 )
 res = s.captures.get(request: req)
 
-unless res.capture_response_embedded.nil?
+unless res.capture_response.nil?
   # handle response
 end
 
@@ -237,13 +240,14 @@ s = ::Mollie::Client.new(
 req = Models::Operations::GetCaptureRequest.new(
   payment_id: 'tr_5B8cwPMGnU',
   capture_id: 'cpt_vytxeTZskVKR7C7WgdSP3d',
+  embed: Models::Operations::GetCaptureEmbed::PAYMENT,
   idempotency_key: '123e4567-e89b-12d3-a456-426',
   x_client_signature: 'MEUCIQDx8sJvK3z...',
   x_client_signed_at: '2025-01-01T12:00:00Z'
 )
 res = s.captures.get(request: req)
 
-unless res.capture_response_embedded.nil?
+unless res.capture_response.nil?
   # handle response
 end
 

@@ -18,22 +18,22 @@ module Mollie
         # Raw HTTP response; suitable for custom response parsing
         field :raw_response, ::Faraday::Response
         # The chargeback object.
-        field :entity_chargeback_embedded, Crystalline::Nilable.new(Models::Components::EntityChargebackEmbedded)
+        field :entity_chargeback, Crystalline::Nilable.new(Models::Components::EntityChargeback)
 
         sig {
           params(
             content_type: ::String,
             status_code: ::Integer,
             raw_response: ::Faraday::Response,
-            entity_chargeback_embedded: T.nilable(Models::Components::EntityChargebackEmbedded)
+            entity_chargeback: T.nilable(Models::Components::EntityChargeback)
           )
             .void
         }
-        def initialize(content_type:, status_code:, raw_response:, entity_chargeback_embedded: nil)
+        def initialize(content_type:, status_code:, raw_response:, entity_chargeback: nil)
           @content_type = content_type
           @status_code = status_code
           @raw_response = raw_response
-          @entity_chargeback_embedded = entity_chargeback_embedded
+          @entity_chargeback = entity_chargeback
         end
 
         sig { params(other: T.untyped).returns(T::Boolean) }
@@ -42,7 +42,7 @@ module Mollie
           return false unless @content_type == other.content_type
           return false unless @status_code == other.status_code
           return false unless @raw_response == other.raw_response
-          return false unless @entity_chargeback_embedded == other.entity_chargeback_embedded
+          return false unless @entity_chargeback == other.entity_chargeback
           true
         end
       end

@@ -18,6 +18,13 @@ module Mollie
           Crystalline::Nilable.new(::String),
           {'query_param': {'field_name': "from", 'style': "form", 'explode': true}}
         )
+        # This endpoint allows you to embed additional information via the
+        # `embed` query string parameter.
+        field(
+          :embed,
+          Crystalline::Nilable.new(Models::Operations::ListAllChargebacksEmbed),
+          {'query_param': {'field_name': "embed", 'style': "form", 'explode': true}}
+        )
         # Used for setting the direction of the result set. Defaults to descending order, meaning the results are ordered from
         # newest to oldest.
         field(
@@ -72,40 +79,34 @@ module Mollie
           Crystalline::Nilable.new(::Integer),
           {'query_param': {'field_name': "limit", 'style': "form", 'explode': true}}
         )
-        # This endpoint allows you to embed additional information via the
-        # `embed` query string parameter.
-        field(
-          :embed,
-          Crystalline::Nilable.new(::String),
-          {'query_param': {'field_name': "embed", 'style': "form", 'explode': true}}
-        )
 
         sig {
           params(
             from: T.nilable(::String),
+            embed: T.nilable(Models::Operations::ListAllChargebacksEmbed),
             sort: T.nilable(Models::Components::Sorting),
             profile_id: T.nilable(::String),
             testmode: T.nilable(T::Boolean),
             idempotency_key: T.nilable(::String),
             x_client_signature: T.nilable(::String),
             x_client_signed_at: T.nilable(::String),
-            limit: T.nilable(::Integer),
-            embed: T.nilable(::String)
+            limit: T.nilable(::Integer)
           )
             .void
         }
         def initialize(
           from: nil,
+          embed: nil,
           sort: nil,
           profile_id: nil,
           testmode: nil,
           idempotency_key: nil,
           x_client_signature: nil,
           x_client_signed_at: nil,
-          limit: nil,
-          embed: nil
+          limit: nil
         )
           @from = from
+          @embed = embed
           @sort = sort
           @profile_id = profile_id
           @testmode = testmode
@@ -113,13 +114,13 @@ module Mollie
           @x_client_signature = x_client_signature
           @x_client_signed_at = x_client_signed_at
           @limit = limit
-          @embed = embed
         end
 
         sig { params(other: T.untyped).returns(T::Boolean) }
         def ==(other)
           return false unless other.is_a?(self.class)
           return false unless @from == other.from
+          return false unless @embed == other.embed
           return false unless @sort == other.sort
           return false unless @profile_id == other.profile_id
           return false unless @testmode == other.testmode
@@ -127,7 +128,6 @@ module Mollie
           return false unless @x_client_signature == other.x_client_signature
           return false unless @x_client_signed_at == other.x_client_signed_at
           return false unless @limit == other.limit
-          return false unless @embed == other.embed
           true
         end
       end

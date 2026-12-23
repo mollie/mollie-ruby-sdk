@@ -11,7 +11,8 @@ module Mollie
         extend T::Sig
         include Crystalline::MetadataFields
 
-        # Provide the ID of the related balance.
+        # Provide the ID of the related balance, or the alias `primary` to refer to
+        # the organization's primary balance.
         field :balance_id, ::String, {'path_param': {'field_name': "balanceId", 'style': "simple", 'explode': false}}
         # You can enable test mode by setting the `testmode` query parameter to `true`.
         #

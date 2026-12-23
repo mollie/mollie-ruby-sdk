@@ -18,6 +18,12 @@ class Mollie::Models::Operations::ListAllRefundsRequest
   def sort=(str_)
   end
 
+  def embed
+  end
+
+  def embed=(str_)
+  end
+
   def profile_id
   end
 
@@ -52,11 +58,5 @@ class Mollie::Models::Operations::ListAllRefundsRequest
   end
 
   def limit=(str_)
-  end
-
-  def embed
-  end
-
-  def embed=(str_)
   end
 end

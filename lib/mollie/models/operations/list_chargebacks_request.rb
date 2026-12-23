@@ -20,6 +20,12 @@ module Mollie
           Crystalline::Nilable.new(::String),
           {'query_param': {'field_name': "from", 'style': "form", 'explode': true}}
         )
+        # This endpoint allows you to embed additional information via the `embed` query string parameter.
+        field(
+          :embed,
+          Crystalline::Nilable.new(Models::Operations::ListChargebacksEmbed),
+          {'query_param': {'field_name': "embed", 'style': "form", 'explode': true}}
+        )
         # Most API credentials are specifically created for either live mode or test mode. In those cases the `testmode` query
         # parameter must not be sent. For organization-level credentials such as OAuth access tokens, you can enable test mode by
         # setting the `testmode` query parameter to `true`.
@@ -54,44 +60,38 @@ module Mollie
           Crystalline::Nilable.new(::Integer),
           {'query_param': {'field_name': "limit", 'style': "form", 'explode': true}}
         )
-        # This endpoint allows you to embed additional information via the `embed` query string parameter.
-        field(
-          :embed,
-          Crystalline::Nilable.new(::String),
-          {'query_param': {'field_name': "embed", 'style': "form", 'explode': true}}
-        )
 
         sig {
           params(
             payment_id: ::String,
             from: T.nilable(::String),
+            embed: T.nilable(Models::Operations::ListChargebacksEmbed),
             testmode: T.nilable(T::Boolean),
             idempotency_key: T.nilable(::String),
             x_client_signature: T.nilable(::String),
             x_client_signed_at: T.nilable(::String),
-            limit: T.nilable(::Integer),
-            embed: T.nilable(::String)
+            limit: T.nilable(::Integer)
           )
             .void
         }
         def initialize(
           payment_id:,
           from: nil,
+          embed: nil,
           testmode: nil,
           idempotency_key: nil,
           x_client_signature: nil,
           x_client_signed_at: nil,
-          limit: nil,
-          embed: nil
+          limit: nil
         )
           @payment_id = payment_id
           @from = from
+          @embed = embed
           @testmode = testmode
           @idempotency_key = idempotency_key
           @x_client_signature = x_client_signature
           @x_client_signed_at = x_client_signed_at
           @limit = limit
-          @embed = embed
         end
 
         sig { params(other: T.untyped).returns(T::Boolean) }
@@ -99,12 +99,12 @@ module Mollie
           return false unless other.is_a?(self.class)
           return false unless @payment_id == other.payment_id
           return false unless @from == other.from
+          return false unless @embed == other.embed
           return false unless @testmode == other.testmode
           return false unless @idempotency_key == other.idempotency_key
           return false unless @x_client_signature == other.x_client_signature
           return false unless @x_client_signed_at == other.x_client_signed_at
           return false unless @limit == other.limit
-          return false unless @embed == other.embed
           true
         end
       end

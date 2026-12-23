@@ -15,6 +15,13 @@ module Mollie
         field :payment_id, ::String, {'path_param': {'field_name': "paymentId", 'style': "simple", 'explode': false}}
         # Provide the ID of the related capture.
         field :capture_id, ::String, {'path_param': {'field_name': "captureId", 'style': "simple", 'explode': false}}
+        # This endpoint allows you to embed additional resources via the
+        # `embed` query string parameter.
+        field(
+          :embed,
+          Crystalline::Nilable.new(Models::Operations::GetCaptureEmbed),
+          {'query_param': {'field_name': "embed", 'style': "form", 'explode': true}}
+        )
         # Most API credentials are specifically created for either live mode or test mode. In those cases the `testmode` query
         # parameter must not be sent. For organization-level credentials such as OAuth access tokens, you can enable test mode by
         # setting the `testmode` query parameter to `true`.
@@ -43,42 +50,35 @@ module Mollie
           Crystalline::Nilable.new(::String),
           {'header': {'field_name': "X-Client-Signed-At", 'style': "simple", 'explode': false}}
         )
-        # This endpoint allows you to embed additional resources via the
-        # `embed` query string parameter.
-        field(
-          :embed,
-          Crystalline::Nilable.new(::String),
-          {'query_param': {'field_name': "embed", 'style': "form", 'explode': true}}
-        )
 
         sig {
           params(
             payment_id: ::String,
             capture_id: ::String,
+            embed: T.nilable(Models::Operations::GetCaptureEmbed),
             testmode: T.nilable(T::Boolean),
             idempotency_key: T.nilable(::String),
             x_client_signature: T.nilable(::String),
-            x_client_signed_at: T.nilable(::String),
-            embed: T.nilable(::String)
+            x_client_signed_at: T.nilable(::String)
           )
             .void
         }
         def initialize(
           payment_id:,
           capture_id:,
+          embed: nil,
           testmode: nil,
           idempotency_key: nil,
           x_client_signature: nil,
-          x_client_signed_at: nil,
-          embed: nil
+          x_client_signed_at: nil
         )
           @payment_id = payment_id
           @capture_id = capture_id
+          @embed = embed
           @testmode = testmode
           @idempotency_key = idempotency_key
           @x_client_signature = x_client_signature
           @x_client_signed_at = x_client_signed_at
-          @embed = embed
         end
 
         sig { params(other: T.untyped).returns(T::Boolean) }
@@ -86,11 +86,11 @@ module Mollie
           return false unless other.is_a?(self.class)
           return false unless @payment_id == other.payment_id
           return false unless @capture_id == other.capture_id
+          return false unless @embed == other.embed
           return false unless @testmode == other.testmode
           return false unless @idempotency_key == other.idempotency_key
           return false unless @x_client_signature == other.x_client_signature
           return false unless @x_client_signed_at == other.x_client_signed_at
-          return false unless @embed == other.embed
           true
         end
       end

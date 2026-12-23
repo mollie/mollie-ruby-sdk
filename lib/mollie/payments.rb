@@ -622,12 +622,12 @@ module Mollie
             response: http_response
           )
           response_data = http_response.env.response_body
-          obj = Crystalline.unmarshal_json(::JSON.parse(response_data), Models::Components::PaymentResponseEmbedded)
+          obj = Crystalline.unmarshal_json(::JSON.parse(response_data), Models::Components::PaymentResponse)
           response = Models::Operations::GetPaymentResponse.new(
             status_code: http_response.status,
             content_type: content_type,
             raw_response: http_response,
-            payment_response_embedded: T.unsafe(obj)
+            payment_response: T.unsafe(obj)
           )
 
           return response

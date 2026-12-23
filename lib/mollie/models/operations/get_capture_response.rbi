@@ -24,9 +24,9 @@ class Mollie::Models::Operations::GetCaptureResponse
   def raw_response=(str_)
   end
 
-  def capture_response_embedded
+  def capture_response
   end
 
-  def capture_response_embedded=(str_)
+  def capture_response=(str_)
   end
 end

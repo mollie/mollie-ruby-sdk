@@ -151,6 +151,7 @@ req = Models::Operations::ListRefundsRequest.new(
   payment_id: 'tr_5B8cwPMGnU',
   from: 're_5B8cwPMGnU',
   limit: 50,
+  embed: Models::Operations::ListRefundsEmbed::PAYMENT,
   idempotency_key: '123e4567-e89b-12d3-a456-426',
   x_client_signature: 'MEUCIQDx8sJvK3z...',
   x_client_signed_at: '2025-01-01T12:00:00Z'
@@ -201,13 +202,14 @@ s = ::Mollie::Client.new(
 req = Models::Operations::GetRefundRequest.new(
   payment_id: 'tr_5B8cwPMGnU',
   refund_id: 're_5B8cwPMGnU',
+  embed: Models::Operations::GetRefundEmbed::PAYMENT,
   idempotency_key: '123e4567-e89b-12d3-a456-426',
   x_client_signature: 'MEUCIQDx8sJvK3z...',
   x_client_signed_at: '2025-01-01T12:00:00Z'
 )
 res = s.refunds.get(request: req)
 
-unless res.refund_response_embedded.nil?
+unless res.refund_response.nil?
   # handle response
 end
 
@@ -309,6 +311,7 @@ req = Models::Operations::ListAllRefundsRequest.new(
   from: 're_5B8cwPMGnU',
   limit: 50,
   sort: Models::Components::Sorting::DESC,
+  embed: Models::Operations::ListAllRefundsEmbed::PAYMENT,
   idempotency_key: '123e4567-e89b-12d3-a456-426',
   x_client_signature: 'MEUCIQDx8sJvK3z...',
   x_client_signed_at: '2025-01-01T12:00:00Z'

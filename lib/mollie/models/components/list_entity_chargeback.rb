@@ -45,6 +45,14 @@ module Mollie
           Models::Components::ListEntityChargebackLinks,
           {'format_json': {'letter_case': ::Mollie::Utils.field_name("_links"), required: true}}
         )
+        # An object with the embedded resources you requested via the `embed` query string parameter. Only present
+        # in the response of Get chargeback when the `embed` parameter was used; never present when listing
+        # chargebacks.
+        field(
+          :embedded,
+          Crystalline::Nilable.new(Models::Components::ListEntityChargebackEmbedded),
+          {'format_json': {'letter_case': ::Mollie::Utils.field_name("_embedded")}}
+        )
         # Reason for the chargeback as given by the bank. Only available for chargebacks of SEPA Direct Debit payments.
         field(
           :reason,
@@ -74,6 +82,7 @@ module Mollie
             payment_id: ::String,
             created_at: ::String,
             links: Models::Components::ListEntityChargebackLinks,
+            embedded: T.nilable(Models::Components::ListEntityChargebackEmbedded),
             reason: T.nilable(Models::Components::ListEntityChargebackReason),
             settlement_id: T.nilable(::String),
             reversed_at: T.nilable(::String)
@@ -87,6 +96,7 @@ module Mollie
           payment_id:,
           created_at:,
           links:,
+          embedded: nil,
           reason: nil,
           settlement_id: nil,
           reversed_at: nil
@@ -97,6 +107,7 @@ module Mollie
           @payment_id = payment_id
           @created_at = created_at
           @links = links
+          @embedded = embedded
           @reason = reason
           @settlement_id = settlement_id
           @reversed_at = reversed_at
@@ -111,6 +122,7 @@ module Mollie
           return false unless @payment_id == other.payment_id
           return false unless @created_at == other.created_at
           return false unless @links == other.links
+          return false unless @embedded == other.embedded
           return false unless @reason == other.reason
           return false unless @settlement_id == other.settlement_id
           return false unless @reversed_at == other.reversed_at

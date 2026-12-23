@@ -42,6 +42,12 @@ class Mollie::Models::Components::ListSettlementChargebackResponse
   def links=(str_)
   end
 
+  def embedded
+  end
+
+  def embedded=(str_)
+  end
+
   def mode
   end
 

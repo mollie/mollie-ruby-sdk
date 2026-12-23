@@ -140,6 +140,14 @@ module Mollie
           Crystalline::Nilable.new(Models::Components::PaymentAddress),
           {'format_json': {'letter_case': ::Mollie::Utils.field_name("shippingAddress")}}
         )
+        # An object with the embedded resources you requested via the `embed` query string parameter. Only present
+        # in the response of Get payment when the `embed` parameter was used; never present on the responses of
+        # Create, Update, or Cancel payment.
+        field(
+          :embedded,
+          Crystalline::Nilable.new(Models::Components::PaymentResponseEmbedded),
+          {'format_json': {'letter_case': ::Mollie::Utils.field_name("_embedded")}}
+        )
         # The URL your customer will be redirected to after the payment process.
         #
         # It could make sense for the redirectUrl to contain a unique identifier – like your order ID – so you can show the
@@ -439,6 +447,7 @@ module Mollie
             amount_charged_back: T.nilable(Models::Components::PaymentResponseAmountChargedBack),
             billing_address: T.nilable(Models::Components::PaymentResponseBillingAddress),
             shipping_address: T.nilable(Models::Components::PaymentAddress),
+            embedded: T.nilable(Models::Components::PaymentResponseEmbedded),
             redirect_url: T.nilable(::String),
             cancel_url: T.nilable(::String),
             webhook_url: T.nilable(::String),
@@ -487,6 +496,7 @@ module Mollie
           amount_charged_back: nil,
           billing_address: nil,
           shipping_address: nil,
+          embedded: nil,
           redirect_url: nil,
           cancel_url: nil,
           webhook_url: nil,
@@ -532,6 +542,7 @@ module Mollie
           @amount_charged_back = amount_charged_back
           @billing_address = billing_address
           @shipping_address = shipping_address
+          @embedded = embedded
           @redirect_url = redirect_url
           @cancel_url = cancel_url
           @webhook_url = webhook_url
@@ -581,6 +592,7 @@ module Mollie
           return false unless @amount_charged_back == other.amount_charged_back
           return false unless @billing_address == other.billing_address
           return false unless @shipping_address == other.shipping_address
+          return false unless @embedded == other.embedded
           return false unless @redirect_url == other.redirect_url
           return false unless @cancel_url == other.cancel_url
           return false unless @webhook_url == other.webhook_url

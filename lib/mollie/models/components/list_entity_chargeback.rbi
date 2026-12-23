@@ -42,6 +42,12 @@ class Mollie::Models::Components::ListEntityChargeback
   def links=(str_)
   end
 
+  def embedded
+  end
+
+  def embedded=(str_)
+  end
+
   def reason
   end
 

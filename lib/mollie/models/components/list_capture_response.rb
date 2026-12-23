@@ -74,6 +74,14 @@ module Mollie
           Crystalline::Nilable.new(Models::Components::AmountNullable),
           {'format_json': {'letter_case': ::Mollie::Utils.field_name("amount"), required: true}}
         )
+        # An object with the embedded resources you requested via the `embed` query string parameter. Only present
+        # in the response of Get capture when the `embed` parameter was used; never present on other capture
+        # operations.
+        field(
+          :embedded,
+          Crystalline::Nilable.new(Models::Components::ListCaptureResponseEmbedded),
+          {'format_json': {'letter_case': ::Mollie::Utils.field_name("_embedded")}}
+        )
         # Provide any data you like, for example a string or a JSON object. We will save the data alongside the entity. Whenever
         # you fetch the entity with our API, we will also include the metadata. You can use up to approximately 1kB.
         field(
@@ -114,6 +122,7 @@ module Mollie
             links: Models::Components::ListCaptureResponseLinks,
             description: T.nilable(::String),
             amount: T.nilable(Models::Components::AmountNullable),
+            embedded: T.nilable(Models::Components::ListCaptureResponseEmbedded),
             metadata: T.nilable(T.any(::String, ::Float, T::Hash[::Symbol, ::Object], T::Array[::String])),
             shipment_id: T.nilable(::String),
             settlement_id: T.nilable(::String)
@@ -130,6 +139,7 @@ module Mollie
           links:,
           description: nil,
           amount: nil,
+          embedded: nil,
           metadata: nil,
           shipment_id: nil,
           settlement_id: nil
@@ -143,6 +153,7 @@ module Mollie
           @links = links
           @description = description
           @amount = amount
+          @embedded = embedded
           @metadata = metadata
           @shipment_id = shipment_id
           @settlement_id = settlement_id
@@ -160,6 +171,7 @@ module Mollie
           return false unless @links == other.links
           return false unless @description == other.description
           return false unless @amount == other.amount
+          return false unless @embedded == other.embedded
           return false unless @metadata == other.metadata
           return false unless @shipment_id == other.shipment_id
           return false unless @settlement_id == other.settlement_id

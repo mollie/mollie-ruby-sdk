@@ -25,6 +25,13 @@ module Mollie
           Crystalline::Nilable.new(Models::Components::Sorting),
           {'query_param': {'field_name': "sort", 'style': "form", 'explode': true}}
         )
+        # This endpoint allows embedding related API items by appending the following values via the `embed` query string
+        # parameter.
+        field(
+          :embed,
+          Crystalline::Nilable.new(Models::Operations::ListAllRefundsEmbed),
+          {'query_param': {'field_name': "embed", 'style': "form", 'explode': true}}
+        )
         # The identifier referring to the [profile](get-profile) you wish to
         # retrieve the resources for.
         #
@@ -69,48 +76,41 @@ module Mollie
           Crystalline::Nilable.new(::Integer),
           {'query_param': {'field_name': "limit", 'style': "form", 'explode': true}}
         )
-        # This endpoint allows embedding related API items by appending the following values via the `embed` query string
-        # parameter.
-        field(
-          :embed,
-          Crystalline::Nilable.new(::String),
-          {'query_param': {'field_name': "embed", 'style': "form", 'explode': true}}
-        )
 
         sig {
           params(
             from: T.nilable(::String),
             sort: T.nilable(Models::Components::Sorting),
+            embed: T.nilable(Models::Operations::ListAllRefundsEmbed),
             profile_id: T.nilable(::String),
             testmode: T.nilable(T::Boolean),
             idempotency_key: T.nilable(::String),
             x_client_signature: T.nilable(::String),
             x_client_signed_at: T.nilable(::String),
-            limit: T.nilable(::Integer),
-            embed: T.nilable(::String)
+            limit: T.nilable(::Integer)
           )
             .void
         }
         def initialize(
           from: nil,
           sort: nil,
+          embed: nil,
           profile_id: nil,
           testmode: nil,
           idempotency_key: nil,
           x_client_signature: nil,
           x_client_signed_at: nil,
-          limit: nil,
-          embed: nil
+          limit: nil
         )
           @from = from
           @sort = sort
+          @embed = embed
           @profile_id = profile_id
           @testmode = testmode
           @idempotency_key = idempotency_key
           @x_client_signature = x_client_signature
           @x_client_signed_at = x_client_signed_at
           @limit = limit
-          @embed = embed
         end
 
         sig { params(other: T.untyped).returns(T::Boolean) }
@@ -118,13 +118,13 @@ module Mollie
           return false unless other.is_a?(self.class)
           return false unless @from == other.from
           return false unless @sort == other.sort
+          return false unless @embed == other.embed
           return false unless @profile_id == other.profile_id
           return false unless @testmode == other.testmode
           return false unless @idempotency_key == other.idempotency_key
           return false unless @x_client_signature == other.x_client_signature
           return false unless @x_client_signed_at == other.x_client_signed_at
           return false unless @limit == other.limit
-          return false unless @embed == other.embed
           true
         end
       end

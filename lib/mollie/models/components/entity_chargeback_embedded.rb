@@ -6,125 +6,28 @@
 module Mollie
   module Models
     module Components
-
+      # An object with the embedded resources you requested via the `embed` query string parameter. Only present
+      # in the response of Get chargeback when the `embed` parameter was used; never present when listing
+      # chargebacks.
       class EntityChargebackEmbedded
         extend T::Sig
         include Crystalline::MetadataFields
 
-        # Indicates the response contains a chargeback object. Will always contain the string `chargeback` for this
-        # endpoint.
         field(
-          :resource,
-          ::String,
-          {'format_json': {'letter_case': ::Mollie::Utils.field_name("resource"), required: true}}
-        )
-        # The identifier uniquely referring to this chargeback. Example: `chb_n9z0tp`.
-        field :id, ::String, {'format_json': {'letter_case': ::Mollie::Utils.field_name("id"), required: true}}
-        # In v2 endpoints, monetary amounts are represented as objects with a `currency` and `value` field.
-        field(
-          :amount,
-          Models::Components::Amount,
-          {'format_json': {'letter_case': ::Mollie::Utils.field_name("amount"), required: true}}
-        )
-        # The unique identifier of the payment this chargeback was created for. For example: `tr_5B8cwPMGnU6qLbRvo7qEZo`.
-        # The full payment object can be retrieved via the payment URL in the `_links` object.
-        field(
-          :payment_id,
-          ::String,
-          {'format_json': {'letter_case': ::Mollie::Utils.field_name("paymentId"), required: true}}
-        )
-        # The entity's date and time of creation, in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
-        field(
-          :created_at,
-          ::String,
-          {'format_json': {'letter_case': ::Mollie::Utils.field_name("createdAt"), required: true}}
-        )
-        # An object with several relevant URLs. Every URL object will contain an `href` and a `type` field.
-        field(
-          :links,
-          Models::Components::EntityChargebackEmbeddedLinks,
-          {'format_json': {'letter_case': ::Mollie::Utils.field_name("_links"), required: true}}
-        )
-        # An object with the embedded resources you requested via the `embed` query string parameter. Only present
-        # when the `embed` parameter was used.
-        field(
-          :embedded,
-          Crystalline::Nilable.new(Models::Components::EntityChargebackEmbeddedEmbedded),
-          {'format_json': {'letter_case': ::Mollie::Utils.field_name("_embedded")}}
-        )
-        # Reason for the chargeback as given by the bank. Only available for chargebacks of SEPA Direct Debit payments.
-        field(
-          :reason,
-          Crystalline::Nilable.new(Models::Components::EntityChargebackEmbeddedReason),
-          {'format_json': {'letter_case': ::Mollie::Utils.field_name("reason")}}
-        )
-        # The identifier referring to the settlement this payment was settled with. For example, `stl_BkEjN2eBb`. This field
-        # is omitted if the refund is not settled (yet).
-        field(
-          :settlement_id,
-          Crystalline::Nilable.new(::String),
-          {'format_json': {'letter_case': ::Mollie::Utils.field_name("settlementId")}}
-        )
-        # The date and time the chargeback was reversed if applicable, in
-        # [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
-        field(
-          :reversed_at,
-          Crystalline::Nilable.new(::String),
-          {'format_json': {'letter_case': ::Mollie::Utils.field_name("reversedAt")}}
+          :payment,
+          Crystalline::Nilable.new(Models::Components::PaymentResponseCore),
+          {'format_json': {'letter_case': ::Mollie::Utils.field_name("payment")}}
         )
 
-        sig {
-          params(
-            resource: ::String,
-            id: ::String,
-            amount: Models::Components::Amount,
-            payment_id: ::String,
-            created_at: ::String,
-            links: Models::Components::EntityChargebackEmbeddedLinks,
-            embedded: T.nilable(Models::Components::EntityChargebackEmbeddedEmbedded),
-            reason: T.nilable(Models::Components::EntityChargebackEmbeddedReason),
-            settlement_id: T.nilable(::String),
-            reversed_at: T.nilable(::String)
-          )
-            .void
-        }
-        def initialize(
-          resource:,
-          id:,
-          amount:,
-          payment_id:,
-          created_at:,
-          links:,
-          embedded: nil,
-          reason: nil,
-          settlement_id: nil,
-          reversed_at: nil
-        )
-          @resource = resource
-          @id = id
-          @amount = amount
-          @payment_id = payment_id
-          @created_at = created_at
-          @links = links
-          @embedded = embedded
-          @reason = reason
-          @settlement_id = settlement_id
-          @reversed_at = reversed_at
+        sig { params(payment: T.nilable(Models::Components::PaymentResponseCore)).void }
+        def initialize(payment: nil)
+          @payment = payment
         end
 
         sig { params(other: T.untyped).returns(T::Boolean) }
         def ==(other)
           return false unless other.is_a?(self.class)
-          return false unless @resource == other.resource
-          return false unless @id == other.id
-          return false unless @amount == other.amount
-          return false unless @payment_id == other.payment_id
-          return false unless @created_at == other.created_at
-          return false unless @links == other.links
-          return false unless @embedded == other.embedded
-          return false unless @reason == other.reason
-          return false unless @settlement_id == other.settlement_id
-          return false unless @reversed_at == other.reversed_at
+          return false unless @payment == other.payment
           true
         end
       end

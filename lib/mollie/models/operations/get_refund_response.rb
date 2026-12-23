@@ -18,22 +18,22 @@ module Mollie
         # Raw HTTP response; suitable for custom response parsing
         field :raw_response, ::Faraday::Response
         # The payment object.
-        field :refund_response_embedded, Crystalline::Nilable.new(Models::Components::RefundResponseEmbedded)
+        field :refund_response, Crystalline::Nilable.new(Models::Components::RefundResponse)
 
         sig {
           params(
             content_type: ::String,
             status_code: ::Integer,
             raw_response: ::Faraday::Response,
-            refund_response_embedded: T.nilable(Models::Components::RefundResponseEmbedded)
+            refund_response: T.nilable(Models::Components::RefundResponse)
           )
             .void
         }
-        def initialize(content_type:, status_code:, raw_response:, refund_response_embedded: nil)
+        def initialize(content_type:, status_code:, raw_response:, refund_response: nil)
           @content_type = content_type
           @status_code = status_code
           @raw_response = raw_response
-          @refund_response_embedded = refund_response_embedded
+          @refund_response = refund_response
         end
 
         sig { params(other: T.untyped).returns(T::Boolean) }
@@ -42,7 +42,7 @@ module Mollie
           return false unless @content_type == other.content_type
           return false unless @status_code == other.status_code
           return false unless @raw_response == other.raw_response
-          return false unless @refund_response_embedded == other.refund_response_embedded
+          return false unless @refund_response == other.refund_response
           true
         end
       end

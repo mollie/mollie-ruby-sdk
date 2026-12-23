@@ -102,6 +102,12 @@ class Mollie::Models::Components::PaymentResponse
   def shipping_address=(str_)
   end
 
+  def embedded
+  end
+
+  def embedded=(str_)
+  end
+
   def redirect_url
   end
 

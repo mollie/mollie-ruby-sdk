@@ -72,6 +72,12 @@ class Mollie::Models::Components::RefundResponse
   def external_reference=(str_)
   end
 
+  def embedded
+  end
+
+  def embedded=(str_)
+  end
+
   def settlement_id
   end
 

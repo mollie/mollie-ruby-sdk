@@ -18,6 +18,12 @@ class Mollie::Models::Operations::GetRefundRequest
   def refund_id=(str_)
   end
 
+  def embed
+  end
+
+  def embed=(str_)
+  end
+
   def testmode
   end
 
@@ -40,11 +46,5 @@ class Mollie::Models::Operations::GetRefundRequest
   end
 
   def x_client_signed_at=(str_)
-  end
-
-  def embed
-  end
-
-  def embed=(str_)
   end
 end

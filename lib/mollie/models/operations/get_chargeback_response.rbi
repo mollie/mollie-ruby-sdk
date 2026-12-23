@@ -24,9 +24,9 @@ class Mollie::Models::Operations::GetChargebackResponse
   def raw_response=(str_)
   end
 
-  def entity_chargeback_embedded
+  def entity_chargeback
   end
 
-  def entity_chargeback_embedded=(str_)
+  def entity_chargeback=(str_)
   end
 end

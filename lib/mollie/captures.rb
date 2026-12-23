@@ -602,12 +602,12 @@ module Mollie
             response: http_response
           )
           response_data = http_response.env.response_body
-          obj = Crystalline.unmarshal_json(::JSON.parse(response_data), Models::Components::CaptureResponseEmbedded)
+          obj = Crystalline.unmarshal_json(::JSON.parse(response_data), Models::Components::CaptureResponse)
           response = Models::Operations::GetCaptureResponse.new(
             status_code: http_response.status,
             content_type: content_type,
             raw_response: http_response,
-            capture_response_embedded: T.unsafe(obj)
+            capture_response: T.unsafe(obj)
           )
 
           return response

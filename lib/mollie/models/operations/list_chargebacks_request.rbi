@@ -18,6 +18,12 @@ class Mollie::Models::Operations::ListChargebacksRequest
   def from=(str_)
   end
 
+  def embed
+  end
+
+  def embed=(str_)
+  end
+
   def testmode
   end
 
@@ -46,11 +52,5 @@ class Mollie::Models::Operations::ListChargebacksRequest
   end
 
   def limit=(str_)
-  end
-
-  def embed
-  end
-
-  def embed=(str_)
   end
 end

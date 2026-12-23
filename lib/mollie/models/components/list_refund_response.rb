@@ -95,6 +95,14 @@ module Mollie
           Crystalline::Nilable.new(Models::Components::ListRefundResponseExternalReference),
           {'format_json': {'letter_case': ::Mollie::Utils.field_name("externalReference")}}
         )
+        # An object with the embedded resources you requested via the `embed` query string parameter. Only present
+        # in the response of Get refund when the `embed` parameter was used; never present on other refund
+        # operations.
+        field(
+          :embedded,
+          Crystalline::Nilable.new(Models::Components::ListRefundResponseEmbedded),
+          {'format_json': {'letter_case': ::Mollie::Utils.field_name("_embedded")}}
+        )
         # The identifier referring to the settlement this refund was settled with. This field is omitted if the refund is not settled (yet).
         field(
           :settlement_id,
@@ -128,6 +136,7 @@ module Mollie
             description: T.nilable(::String),
             metadata: T.nilable(T.any(::String, ::Float, T::Hash[::Symbol, ::Object], T::Array[::String])),
             external_reference: T.nilable(Models::Components::ListRefundResponseExternalReference),
+            embedded: T.nilable(Models::Components::ListRefundResponseEmbedded),
             settlement_id: T.nilable(::String),
             routing_reversals: T.nilable(T::Array[Models::Components::ListRefundResponseRoutingReversal])
           )
@@ -145,6 +154,7 @@ module Mollie
           description: nil,
           metadata: nil,
           external_reference: nil,
+          embedded: nil,
           settlement_id: nil,
           routing_reversals: nil
         )
@@ -159,6 +169,7 @@ module Mollie
           @description = description
           @metadata = metadata
           @external_reference = external_reference
+          @embedded = embedded
           @settlement_id = settlement_id
           @routing_reversals = routing_reversals
         end
@@ -177,6 +188,7 @@ module Mollie
           return false unless @description == other.description
           return false unless @metadata == other.metadata
           return false unless @external_reference == other.external_reference
+          return false unless @embedded == other.embedded
           return false unless @settlement_id == other.settlement_id
           return false unless @routing_reversals == other.routing_reversals
           true

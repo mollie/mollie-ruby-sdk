@@ -140,6 +140,14 @@ module Mollie
           Crystalline::Nilable.new(Models::Components::PaymentAddress),
           {'format_json': {'letter_case': ::Mollie::Utils.field_name("shippingAddress")}}
         )
+        # An object with the embedded resources you requested via the `embed` query string parameter. Only present
+        # in the response of Get payment when the `embed` parameter was used; never present on the responses of
+        # Create, Update, or Cancel payment.
+        field(
+          :embedded,
+          Crystalline::Nilable.new(Models::Components::ListSettlementPaymentResponseEmbedded),
+          {'format_json': {'letter_case': ::Mollie::Utils.field_name("_embedded")}}
+        )
 
         field(
           :settlement_amount,
@@ -445,6 +453,7 @@ module Mollie
             amount_charged_back: T.nilable(Models::Components::ListSettlementPaymentResponseAmountChargedBack),
             billing_address: T.nilable(Models::Components::ListSettlementPaymentResponseBillingAddress),
             shipping_address: T.nilable(Models::Components::PaymentAddress),
+            embedded: T.nilable(Models::Components::ListSettlementPaymentResponseEmbedded),
             settlement_amount: T.nilable(Models::Components::ListSettlementPaymentResponseSettlementAmount),
             redirect_url: T.nilable(::String),
             cancel_url: T.nilable(::String),
@@ -494,6 +503,7 @@ module Mollie
           amount_charged_back: nil,
           billing_address: nil,
           shipping_address: nil,
+          embedded: nil,
           settlement_amount: nil,
           redirect_url: nil,
           cancel_url: nil,
@@ -540,6 +550,7 @@ module Mollie
           @amount_charged_back = amount_charged_back
           @billing_address = billing_address
           @shipping_address = shipping_address
+          @embedded = embedded
           @settlement_amount = settlement_amount
           @redirect_url = redirect_url
           @cancel_url = cancel_url
@@ -590,6 +601,7 @@ module Mollie
           return false unless @amount_charged_back == other.amount_charged_back
           return false unless @billing_address == other.billing_address
           return false unless @shipping_address == other.shipping_address
+          return false unless @embedded == other.embedded
           return false unless @settlement_amount == other.settlement_amount
           return false unless @redirect_url == other.redirect_url
           return false unless @cancel_url == other.cancel_url

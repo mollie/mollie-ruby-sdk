@@ -60,6 +60,12 @@ class Mollie::Models::Components::ListSettlementCaptureResponse
   def amount=(str_)
   end
 
+  def embedded
+  end
+
+  def embedded=(str_)
+  end
+
   def metadata
   end
 

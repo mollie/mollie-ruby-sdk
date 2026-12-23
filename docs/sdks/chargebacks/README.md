@@ -32,6 +32,7 @@ req = Models::Operations::ListChargebacksRequest.new(
   payment_id: 'tr_5B8cwPMGnU',
   from: 'chb_xFzwUN4ci8HAmSGUACS4J',
   limit: 50,
+  embed: Models::Operations::ListChargebacksEmbed::PAYMENT,
   idempotency_key: '123e4567-e89b-12d3-a456-426',
   x_client_signature: 'MEUCIQDx8sJvK3z...',
   x_client_signed_at: '2025-01-01T12:00:00Z'
@@ -61,6 +62,7 @@ req = Models::Operations::ListChargebacksRequest.new(
   payment_id: 'tr_5B8cwPMGnU',
   from: 'chb_xFzwUN4ci8HAmSGUACS4J',
   limit: 50,
+  embed: Models::Operations::ListChargebacksEmbed::PAYMENT,
   idempotency_key: '123e4567-e89b-12d3-a456-426',
   x_client_signature: 'MEUCIQDx8sJvK3z...',
   x_client_signed_at: '2025-01-01T12:00:00Z'
@@ -90,6 +92,7 @@ req = Models::Operations::ListChargebacksRequest.new(
   payment_id: 'tr_5B8cwPMGnU',
   from: 'chb_xFzwUN4ci8HAmSGUACS4J',
   limit: 50,
+  embed: Models::Operations::ListChargebacksEmbed::PAYMENT,
   idempotency_key: '123e4567-e89b-12d3-a456-426',
   x_client_signature: 'MEUCIQDx8sJvK3z...',
   x_client_signed_at: '2025-01-01T12:00:00Z'
@@ -140,13 +143,14 @@ s = ::Mollie::Client.new(
 req = Models::Operations::GetChargebackRequest.new(
   payment_id: 'tr_5B8cwPMGnU',
   chargeback_id: 'chb_xFzwUN4ci8HAmSGUACS4J',
+  embed: Models::Operations::GetChargebackEmbed::PAYMENT,
   idempotency_key: '123e4567-e89b-12d3-a456-426',
   x_client_signature: 'MEUCIQDx8sJvK3z...',
   x_client_signed_at: '2025-01-01T12:00:00Z'
 )
 res = s.chargebacks.get(request: req)
 
-unless res.entity_chargeback_embedded.nil?
+unless res.entity_chargeback.nil?
   # handle response
 end
 
@@ -168,13 +172,14 @@ s = ::Mollie::Client.new(
 req = Models::Operations::GetChargebackRequest.new(
   payment_id: 'tr_5B8cwPMGnU',
   chargeback_id: 'chb_xFzwUN4ci8HAmSGUACS4J',
+  embed: Models::Operations::GetChargebackEmbed::PAYMENT,
   idempotency_key: '123e4567-e89b-12d3-a456-426',
   x_client_signature: 'MEUCIQDx8sJvK3z...',
   x_client_signed_at: '2025-01-01T12:00:00Z'
 )
 res = s.chargebacks.get(request: req)
 
-unless res.entity_chargeback_embedded.nil?
+unless res.entity_chargeback.nil?
   # handle response
 end
 
@@ -221,6 +226,7 @@ s = ::Mollie::Client.new(
 req = Models::Operations::ListAllChargebacksRequest.new(
   from: 'chb_xFzwUN4ci8HAmSGUACS4J',
   limit: 50,
+  embed: Models::Operations::ListAllChargebacksEmbed::PAYMENT,
   sort: Models::Components::Sorting::DESC,
   idempotency_key: '123e4567-e89b-12d3-a456-426',
   x_client_signature: 'MEUCIQDx8sJvK3z...',
@@ -251,6 +257,7 @@ s = ::Mollie::Client.new(
 req = Models::Operations::ListAllChargebacksRequest.new(
   from: 'chb_xFzwUN4ci8HAmSGUACS4J',
   limit: 50,
+  embed: Models::Operations::ListAllChargebacksEmbed::PAYMENT,
   sort: Models::Components::Sorting::DESC,
   idempotency_key: '123e4567-e89b-12d3-a456-426',
   x_client_signature: 'MEUCIQDx8sJvK3z...',
@@ -281,6 +288,7 @@ s = ::Mollie::Client.new(
 req = Models::Operations::ListAllChargebacksRequest.new(
   from: 'chb_xFzwUN4ci8HAmSGUACS4J',
   limit: 50,
+  embed: Models::Operations::ListAllChargebacksEmbed::PAYMENT,
   sort: Models::Components::Sorting::DESC,
   idempotency_key: '123e4567-e89b-12d3-a456-426',
   x_client_signature: 'MEUCIQDx8sJvK3z...',
