@@ -32,7 +32,7 @@ module Mollie
         # The events types that are subscribed.
         field(
           :event_types,
-          Crystalline::Array.new(Models::Components::WebhookEventTypes),
+          Crystalline::Array.new(Models::Components::WebhookEventTypesResponse),
           {'format_json': {'letter_case': ::Mollie::Utils.field_name("eventTypes"), required: true}}
         )
         # The subscription's current status.
@@ -85,7 +85,7 @@ module Mollie
             url: ::String,
             created_at: ::String,
             name: ::String,
-            event_types: T::Array[Models::Components::WebhookEventTypes],
+            event_types: T::Array[Models::Components::WebhookEventTypesResponse],
             status: Models::Components::WebhookStatus,
             mode: Models::Components::Mode,
             webhook_secret: ::String,

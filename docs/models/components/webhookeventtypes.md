@@ -9,9 +9,6 @@ that require explicit selection.
 require "mollie-ruby-sdk"
 
 value = WebhookEventTypes::PAYMENT_PAID
-
-# Open enum: use .deserialize() to create instances from custom string values
-custom = WebhookEventTypes.deserialize("custom_value")
 ```
 
 

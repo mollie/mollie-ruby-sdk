@@ -836,6 +836,7 @@ module Mollie
       autoload :VoucherImage, "mollie/models/components/voucher_image.rb"
       autoload :VoucherStatus, "mollie/models/components/voucher_status.rb"
       autoload :WebhookEventTypes, "mollie/models/components/webhook_event_types.rb"
+      autoload :WebhookEventTypesResponse, "mollie/models/components/webhook_event_types_response.rb"
       autoload :WebhookStatus, "mollie/models/components/webhook_status.rb"
     end
   end

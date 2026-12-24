@@ -8,8 +8,7 @@ module Mollie
     module Components
       # WebhookEventTypes - The list of events to enable for this webhook. You may specify `'*'` to add all events, except those
       # that require explicit selection.
-      class WebhookEventTypes
-        include ::Crystalline::Enum
+      class WebhookEventTypes < T::Enum
         enums do
           PAYMENT_PAID = new("payment.paid")
           PAYMENT_AUTHORIZED = new("payment.authorized")
@@ -72,8 +71,6 @@ module Mollie
           FILE_FAILED = new("file.failed")
           WILDCARD_ = new("*")
         end
-
-        open!
       end
     end
   end
