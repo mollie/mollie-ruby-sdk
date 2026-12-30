@@ -56,16 +56,16 @@ module Mollie
         # to check if they are available on the shoppers device, hence the need to indicate your support.
         field(
           :include_wallets,
-          Crystalline::Nilable.new(Models::Components::MethodIncludeWalletsParameter),
-          {'query_param': {'field_name': "includeWallets", 'style': "form", 'explode': true}}
+          Crystalline::Nilable.new(Crystalline::Array.new(Models::Components::MethodIncludeWalletsParameter)),
+          {'query_param': {'field_name': "includeWallets", 'style': "form", 'explode': false}}
         )
         # A comma-separated list of the line categories you support in your checkout.
         #
         # Example: `/v2/methods?orderLineCategories=eco,meal`
         field(
           :order_line_categories,
-          Crystalline::Nilable.new(Models::Components::LineCategories),
-          {'query_param': {'field_name': "orderLineCategories", 'style': "form", 'explode': true}}
+          Crystalline::Nilable.new(Crystalline::Array.new(Models::Components::LineCategories)),
+          {'query_param': {'field_name': "orderLineCategories", 'style': "form", 'explode': false}}
         )
         # The identifier referring to the [profile](get-profile) you wish to
         # retrieve the resources for.
@@ -126,8 +126,8 @@ module Mollie
             amount: T.nilable(Models::Components::Amount),
             resource: T.nilable(Models::Components::MethodResourceParameter),
             billing_country: T.nilable(::String),
-            include_wallets: T.nilable(Models::Components::MethodIncludeWalletsParameter),
-            order_line_categories: T.nilable(Models::Components::LineCategories),
+            include_wallets: T.nilable(T::Array[Models::Components::MethodIncludeWalletsParameter]),
+            order_line_categories: T.nilable(T::Array[Models::Components::LineCategories]),
             profile_id: T.nilable(::String),
             testmode: T.nilable(T::Boolean),
             idempotency_key: T.nilable(::String),

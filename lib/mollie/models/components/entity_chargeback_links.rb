@@ -26,8 +26,8 @@ module Mollie
         # In v2 endpoints, URLs are commonly represented as objects with an `href` and `type` field.
         field(
           :documentation,
-          Models::Components::Url,
-          {'format_json': {'letter_case': ::Mollie::Utils.field_name("documentation"), required: true}}
+          Crystalline::Nilable.new(Models::Components::Url),
+          {'format_json': {'letter_case': ::Mollie::Utils.field_name("documentation")}}
         )
         # In v2 endpoints, URLs are commonly represented as objects with an `href` and `type` field.
         field(
@@ -40,12 +40,12 @@ module Mollie
           params(
             self_: Models::Components::Url,
             payment: Models::Components::Url,
-            documentation: Models::Components::Url,
+            documentation: T.nilable(Models::Components::Url),
             settlement: T.nilable(Models::Components::UrlNullable)
           )
             .void
         }
-        def initialize(self_:, payment:, documentation:, settlement: nil)
+        def initialize(self_:, payment:, documentation: nil, settlement: nil)
           @self_ = self_
           @payment = payment
           @documentation = documentation

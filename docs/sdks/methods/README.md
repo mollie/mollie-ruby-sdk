@@ -57,8 +57,12 @@ req = Models::Operations::ListMethodsRequest.new(
     value: '10.00'
   ),
   billing_country: 'DE',
-  include_wallets: Models::Components::MethodIncludeWalletsParameter::APPLEPAY,
-  order_line_categories: Models::Components::LineCategories::ECO,
+  include_wallets: [
+    Models::Components::MethodIncludeWalletsParameter::APPLEPAY,
+  ],
+  order_line_categories: [
+    Models::Components::LineCategories::ECO,
+  ],
   idempotency_key: '123e4567-e89b-12d3-a456-426',
   x_client_signature: 'MEUCIQDx8sJvK3z...',
   x_client_signed_at: '2025-01-01T12:00:00Z'
@@ -93,8 +97,12 @@ req = Models::Operations::ListMethodsRequest.new(
     value: '10.00'
   ),
   billing_country: 'DE',
-  include_wallets: Models::Components::MethodIncludeWalletsParameter::APPLEPAY,
-  order_line_categories: Models::Components::LineCategories::ECO,
+  include_wallets: [
+    Models::Components::MethodIncludeWalletsParameter::APPLEPAY,
+  ],
+  order_line_categories: [
+    Models::Components::LineCategories::ECO,
+  ],
   idempotency_key: '123e4567-e89b-12d3-a456-426',
   x_client_signature: 'MEUCIQDx8sJvK3z...',
   x_client_signed_at: '2025-01-01T12:00:00Z'
@@ -129,8 +137,12 @@ req = Models::Operations::ListMethodsRequest.new(
     value: '10.00'
   ),
   billing_country: 'DE',
-  include_wallets: Models::Components::MethodIncludeWalletsParameter::APPLEPAY,
-  order_line_categories: Models::Components::LineCategories::ECO,
+  include_wallets: [
+    Models::Components::MethodIncludeWalletsParameter::APPLEPAY,
+  ],
+  order_line_categories: [
+    Models::Components::LineCategories::ECO,
+  ],
   idempotency_key: '123e4567-e89b-12d3-a456-426',
   x_client_signature: 'MEUCIQDx8sJvK3z...',
   x_client_signed_at: '2025-01-01T12:00:00Z'
